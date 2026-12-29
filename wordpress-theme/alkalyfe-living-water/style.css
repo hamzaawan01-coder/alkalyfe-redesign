@@ -1,0 +1,17 @@
+/*
+Theme Name: AlkaLyfe Living Water
+Theme URI: https://alkalyfe.co.uk/
+Author: AlkaLyfe Studio
+Author URI: https://alkalyfe.co.uk/
+Description: Custom sunlit coastal WordPress and WooCommerce theme for AlkaLyfe — 9.0+ pH Hydrogen-Rich Alkaline Ionised Water. Features animated water-drop splash hero, scroll-driven editions with AlkaLyfe's real 500ml & 250ml bottles, illuminated brand story, WooCommerce AJAX bag integration, and UK postcode delivery checker.
+Version: 1.0.0
+Requires at least: 6.2
+Tested up to: 6.8
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: alkalyfe
+Tags: e-commerce, custom-logo, custom-menu, full-width-template, featured-images
+*/
+
+/* Core styles are loaded via assets/css/alkalyfe.css in functions.php */
