@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AlkaLyfe — Cinematic Scroll Choreography, Water Drop Physics & Interactive Cart
+   AlkaLyfe — Sunlit Water Drop Physics, Living Scroll Streams & Shopping Bag
    ========================================================================== */
 
 const CATALOG = {
@@ -30,7 +30,7 @@ const state = {
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* --------------------------------------------------------------------------
-   1. HERO WATER DROP -> BOTTLE REVEAL CANVAS ENGINE
+   1. SUNLIT HERO WATER DROP -> REAL BOTTLE SPLASH ENGINE
    -------------------------------------------------------------------------- */
 function initHeroDropEngine() {
   const hero = document.getElementById('hero');
@@ -54,20 +54,21 @@ function initHeroDropEngine() {
   resize();
   window.addEventListener('resize', resize);
 
-  // Subtle ambient molecular hydrogen micro-bubbles
-  const bubbles = Array.from({ length: 42 }, () => ({
+  // Sparkling sunlit sea-water bubbles rising naturally
+  const bubbles = Array.from({ length: 44 }, () => ({
     x: Math.random(),
     y: Math.random(),
-    r: 0.9 + Math.random() * 2.4,
-    speed: 0.00018 + Math.random() * 0.00045,
-    drift: (Math.random() - 0.5) * 0.00018,
-    alpha: 0.12 + Math.random() * 0.36,
+    r: 1.2 + Math.random() * 2.8,
+    speed: 0.0002 + Math.random() * 0.00048,
+    drift: (Math.random() - 0.5) * 0.00022,
+    alpha: 0.22 + Math.random() * 0.42,
     phase: Math.random() * Math.PI * 2,
   }));
 
   let dropStartTime = performance.now();
   let impactTriggered = false;
   let ripples = [];
+  let droplets = [];
 
   function triggerSequence() {
     if (prefersReducedMotion) {
@@ -78,63 +79,44 @@ function initHeroDropEngine() {
     dropStartTime = performance.now();
     impactTriggered = false;
     ripples = [];
+    droplets = [];
   }
 
-  if (replayBtn) {
-    replayBtn.addEventListener('click', () => {
-      triggerSequence();
-    });
-  }
-
+  replayBtn?.addEventListener('click', triggerSequence);
   triggerSequence();
 
-  function drawTeardrop(cx, cy, radius, stretch, alpha) {
+  function drawSunlitTeardrop(cx, cy, radius, stretch, alpha) {
     ctx.save();
     ctx.translate(cx, cy);
     ctx.scale(1, stretch);
 
     const grad = ctx.createRadialGradient(
-      -radius * 0.28,
-      -radius * 0.2,
+      -radius * 0.3,
+      -radius * 0.25,
       radius * 0.1,
       0,
       0,
-      radius * 1.4
+      radius * 1.45
     );
-    grad.addColorStop(0, `rgba(235, 252, 255, ${0.98 * alpha})`);
-    grad.addColorStop(0.45, `rgba(56, 214, 242, ${0.88 * alpha})`);
-    grad.addColorStop(1, `rgba(11, 120, 152, ${0.15 * alpha})`);
+    grad.addColorStop(0, `rgba(255, 255, 255, ${0.98 * alpha})`);
+    grad.addColorStop(0.55, `rgba(166, 236, 251, ${0.88 * alpha})`);
+    grad.addColorStop(1, `rgba(12, 141, 181, ${0.32 * alpha})`);
 
     ctx.beginPath();
     ctx.moveTo(0, -radius * 1.75);
-    ctx.bezierCurveTo(
-      radius * 0.88,
-      -radius * 0.45,
-      radius * 1.05,
-      radius * 0.35,
-      0,
-      radius
-    );
-    ctx.bezierCurveTo(
-      -radius * 1.05,
-      radius * 0.35,
-      -radius * 0.88,
-      -radius * 0.45,
-      0,
-      -radius * 1.75
-    );
+    ctx.bezierCurveTo(radius * 0.88, -radius * 0.45, radius * 1.05, radius * 0.35, 0, radius);
+    ctx.bezierCurveTo(-radius * 1.05, radius * 0.35, -radius * 0.88, -radius * 0.45, 0, -radius * 1.75);
     ctx.closePath();
 
-    ctx.shadowColor = 'rgba(34, 199, 229, 0.75)';
-    ctx.shadowBlur = 24;
+    ctx.shadowColor = 'rgba(255, 255, 255, 0.85)';
+    ctx.shadowBlur = 18;
     ctx.fillStyle = grad;
     ctx.fill();
 
-    // Specular pinpoint highlight
     ctx.shadowBlur = 0;
     ctx.beginPath();
-    ctx.ellipse(-radius * 0.25, radius * 0.1, radius * 0.2, radius * 0.34, -0.35, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(255, 255, 255, ${0.85 * alpha})`;
+    ctx.ellipse(-radius * 0.26, radius * 0.08, radius * 0.22, radius * 0.36, -0.35, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255, 255, 255, ${0.92 * alpha})`;
     ctx.fill();
     ctx.restore();
   }
@@ -145,43 +127,53 @@ function initHeroDropEngine() {
     const cx = width * 0.5;
     const targetY = height * 0.5;
 
-    // Draw falling drop (0s -> 0.92s)
-    if (!prefersReducedMotion && elapsed < 0.98) {
-      const t = Math.min(elapsed / 0.92, 1);
-      // Gravity acceleration curve
-      const easeIn = t * t * (2.4 - 1.4 * t);
+    // Falling crystal drop (0s -> 0.88s)
+    if (!prefersReducedMotion && elapsed < 0.94) {
+      const t = Math.min(elapsed / 0.88, 1);
+      const easeIn = t * t * (2.35 - 1.35 * t);
       const startY = -36;
       const y = startY + (targetY - startY) * easeIn;
-      const stretch = 1 + Math.sin(t * Math.PI) * 0.52;
-      const radius = 13 - t * 2;
-      const alpha = t > 0.88 ? 1 - (t - 0.88) / 0.12 : 1;
+      const stretch = 1 + Math.sin(t * Math.PI) * 0.48;
+      const radius = 14 - t * 2;
+      const alpha = t > 0.86 ? 1 - (t - 0.86) / 0.14 : 1;
 
-      // Subtle trailing filament
-      const trailGrad = ctx.createLinearGradient(cx, Math.max(0, y - 130), cx, y);
-      trailGrad.addColorStop(0, 'rgba(34, 199, 229, 0)');
-      trailGrad.addColorStop(1, `rgba(92, 225, 250, ${0.42 * alpha})`);
+      const trailGrad = ctx.createLinearGradient(cx, Math.max(0, y - 120), cx, y);
+      trailGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+      trailGrad.addColorStop(1, `rgba(255, 255, 255, ${0.58 * alpha})`);
       ctx.strokeStyle = trailGrad;
-      ctx.lineWidth = 1.6;
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(cx, Math.max(0, y - 120));
+      ctx.moveTo(cx, Math.max(0, y - 115));
       ctx.lineTo(cx, y - radius);
       ctx.stroke();
 
-      drawTeardrop(cx, y, radius, stretch, alpha);
+      drawSunlitTeardrop(cx, y, radius, stretch, alpha);
     }
 
-    // Trigger concentric ripples & reveal hero bottle on impact
-    if (!prefersReducedMotion && !impactTriggered && elapsed >= 0.88) {
+    // Impact -> Sunlit sea ripples + water splash spray + bottle reveal
+    if (!prefersReducedMotion && !impactTriggered && elapsed >= 0.84) {
       impactTriggered = true;
       hero.classList.add('is-revealed');
       ripples.push(
-        { start: now, maxR: Math.min(width, height) * 0.42, duration: 1550, width: 2.2 },
-        { start: now + 150, maxR: Math.min(width, height) * 0.34, duration: 1450, width: 1.4 },
-        { start: now + 310, maxR: Math.min(width, height) * 0.24, duration: 1300, width: 1.0 }
+        { start: now, maxR: Math.min(width, height) * 0.44, duration: 1550, width: 2.6 },
+        { start: now + 140, maxR: Math.min(width, height) * 0.34, duration: 1450, width: 1.7 },
+        { start: now + 290, maxR: Math.min(width, height) * 0.24, duration: 1300, width: 1.2 }
       );
+      for (let i = 0; i < 18; i++) {
+        const angle = -Math.PI * (0.15 + Math.random() * 0.7);
+        const speed = 2.6 + Math.random() * 4.2;
+        droplets.push({
+          x: cx + (Math.random() - 0.5) * 32,
+          y: targetY + height * 0.14,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.5,
+          r: 2 + Math.random() * 3.2,
+          life: 1,
+        });
+      }
     }
 
-    // Render ripples
+    // Render sunlit water ripples
     for (let i = ripples.length - 1; i >= 0; i--) {
       const rp = ripples[i];
       const age = now - rp.start;
@@ -192,24 +184,41 @@ function initHeroDropEngine() {
         continue;
       }
       const easeOut = 1 - Math.pow(1 - p, 3);
-      const rx = 18 + rp.maxR * easeOut;
-      const ry = rx * 0.34;
-      const alpha = (1 - p) * 0.58;
+      const rx = 20 + rp.maxR * easeOut;
+      const ry = rx * 0.32;
+      const alpha = (1 - p) * 0.72;
 
       ctx.save();
       ctx.beginPath();
       ctx.ellipse(cx, targetY + height * 0.16, rx, ry, 0, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(92, 225, 250, ${alpha})`;
-      ctx.lineWidth = rp.width * (1 - p * 0.5);
+      ctx.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
+      ctx.lineWidth = rp.width * (1 - p * 0.45);
       ctx.stroke();
       ctx.restore();
     }
 
-    // Render gentle rising molecular hydrogen micro-bubbles once revealed
+    // Render water splash droplets
+    for (let i = droplets.length - 1; i >= 0; i--) {
+      const d = droplets[i];
+      d.x += d.vx;
+      d.y += d.vy;
+      d.vy += 0.14;
+      d.life -= 0.022;
+      if (d.life <= 0) {
+        droplets.splice(i, 1);
+        continue;
+      }
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r * d.life, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 255, 255, ${0.85 * d.life})`;
+      ctx.fill();
+    }
+
+    // Render buoyant sunlit ocean bubbles
     if (hero.classList.contains('is-revealed')) {
       for (const b of bubbles) {
         b.y -= b.speed;
-        b.x += b.drift + Math.sin(now * 0.0008 + b.phase) * 0.00008;
+        b.x += b.drift + Math.sin(now * 0.0009 + b.phase) * 0.0001;
         if (b.y < -0.04) {
           b.y = 1.04;
           b.x = Math.random();
@@ -219,8 +228,9 @@ function initHeroDropEngine() {
 
         ctx.beginPath();
         ctx.arc(bx, by, b.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(148, 232, 250, ${b.alpha})`;
-        ctx.fill();
+        ctx.strokeStyle = `rgba(255, 255, 255, ${b.alpha})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
       }
     }
 
@@ -231,7 +241,7 @@ function initHeroDropEngine() {
 }
 
 /* --------------------------------------------------------------------------
-   2. SCROLL-DRIVEN CHOREOGRAPHY (Hero Parallax, Twin Conduit Drops, Lit Story)
+   2. SCROLL-DRIVEN CHOREOGRAPHY (Hero Parallax, Twin Water Streams, Lit Story)
    -------------------------------------------------------------------------- */
 function initScrollChoreography() {
   const nav = document.getElementById('site-nav');
@@ -240,7 +250,6 @@ function initScrollChoreography() {
   const wordRight = document.getElementById('hero-word-right');
   const bottleWrap = document.getElementById('hero-bottle-wrap');
 
-  // Twin drop conduit paths
   const conduitWrap = document.getElementById('drop-conduit');
   const conduitLeft = document.getElementById('conduit-left');
   const conduitRight = document.getElementById('conduit-right');
@@ -260,19 +269,19 @@ function initScrollChoreography() {
     conduitRight.style.strokeDashoffset = `${pathLenRight}`;
   }
 
-  // Split story manifesto into illuminable word spans
+  // Split manifesto into scroll-lit word spans
   const storySection = document.getElementById('story');
   const manifesto = document.getElementById('story-manifesto');
   const highlightTokens = new Set([
     'AlkaLyfe',
     'Manchester',
     '2016',
+    'naturally',
     'pH',
     '9.0+,',
     'molecular',
     'hydrogen',
-    'optimal',
-    'performance',
+    'vitality',
   ]);
   let storyWords = [];
 
@@ -295,26 +304,25 @@ function initScrollChoreography() {
     const scrollY = window.scrollY;
     const vh = window.innerHeight;
 
-    // Navbar glass state
     if (nav) {
-      nav.classList.toggle('is-scrolled', scrollY > 28);
+      nav.classList.toggle('is-scrolled', scrollY > 48);
     }
 
-    // Hero horizontal split typography + bottle parallax
+    // Hero horizontal split typography + gentle bottle float
     if (!prefersReducedMotion && hero && wordLeft && wordRight && bottleWrap) {
       const heroProgress = Math.min(Math.max(scrollY / vh, 0), 1.2);
-      const shift = heroProgress * 120;
-      wordLeft.style.transform = `translate3d(${-shift}px, ${heroProgress * 22}px, 0)`;
-      wordRight.style.transform = `translate3d(${shift}px, ${heroProgress * 22}px, 0)`;
+      const shift = heroProgress * 110;
+      wordLeft.style.transform = `translate3d(${-shift}px, ${heroProgress * 20}px, 0)`;
+      wordRight.style.transform = `translate3d(${shift}px, ${heroProgress * 20}px, 0)`;
       if (hero.classList.contains('is-revealed')) {
-        bottleWrap.style.transform = `translate3d(0, ${heroProgress * -26}px, 0) scale(${1 + heroProgress * 0.06})`;
+        bottleWrap.style.transform = `translate3d(0, ${heroProgress * -24}px, 0) scale(${1 + heroProgress * 0.05})`;
       }
     }
 
-    // Twin conduit drops leading into 500ml & 250ml editions
+    // Twin water streams illuminating the 500ml & 250ml editions
     if (conduitWrap && conduitLeft && conduitRight && dropLeft && dropRight) {
       const rect = conduitWrap.getBoundingClientRect();
-      const raw = (vh * 0.88 - rect.top) / (vh * 0.62);
+      const raw = (vh * 0.9 - rect.top) / (vh * 0.58);
       const progress = Math.min(Math.max(raw, 0), 1);
 
       conduitLeft.style.strokeDashoffset = `${pathLenLeft * (1 - progress)}`;
@@ -331,19 +339,18 @@ function initScrollChoreography() {
       dropLeft.style.opacity = dropVisible ? '1' : '0';
       dropRight.style.opacity = dropVisible ? '1' : '0';
 
-      if (progress > 0.58 || prefersReducedMotion) {
+      if (progress > 0.48 || prefersReducedMotion) {
         card500?.classList.add('is-lit');
         setTimeout(() => card250?.classList.add('is-lit'), 120);
       }
     }
 
-    // Illuminated scroll-lit story words
+    // Illuminated ocean manifesto
     if (storySection && storyWords.length > 0) {
       const rect = storySection.getBoundingClientRect();
       const scrollable = Math.max(rect.height - vh, 1);
       const progress = Math.min(Math.max(-rect.top / scrollable, 0), 1);
-      // Light first few words as soon as section enters so it feels alive immediately
-      const adjusted = Math.min(Math.max((progress * 1.18) + 0.08, 0), 1);
+      const adjusted = Math.min(Math.max(progress * 1.18 + 0.1, 0), 1);
       const litCount = Math.floor(adjusted * storyWords.length);
 
       storyWords.forEach((span, idx) => {
@@ -369,7 +376,6 @@ function initScrollChoreography() {
 
   updateOnScroll();
 
-  // Standard intersection reveals
   const revealEls = document.querySelectorAll('.reveal-up');
   if ('IntersectionObserver' in window && !prefersReducedMotion) {
     const observer = new IntersectionObserver(
@@ -381,7 +387,7 @@ function initScrollChoreography() {
           }
         });
       },
-      { threshold: 0.14 }
+      { threshold: 0.12 }
     );
     revealEls.forEach((el) => observer.observe(el));
   } else {
@@ -434,7 +440,6 @@ function initShopAndBag() {
     }
   });
 
-  // One-Time vs Subscribe toggles on each SKU card
   document.querySelectorAll('.mode-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const sku = btn.dataset.sku;
@@ -464,7 +469,6 @@ function initShopAndBag() {
     });
   });
 
-  // Frequency selectors
   document.querySelectorAll('[data-freq-select]').forEach((select) => {
     select.addEventListener('change', () => {
       state.skuFreq[select.dataset.freqSelect] = select.value;
@@ -497,7 +501,6 @@ function initShopAndBag() {
     renderBag();
   }
 
-  // Add to bag buttons on edition cards
   document.querySelectorAll('[data-add-sku]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const sku = btn.dataset.addSku;
@@ -516,7 +519,6 @@ function initShopAndBag() {
     });
   });
 
-  // Quick subscription CTA buttons in Ritual banner
   document.getElementById('quick-sub-500')?.addEventListener('click', () => {
     addItemToBag('500ml', 'subscribe', 'Every 2 weeks');
     openBag();
@@ -533,8 +535,8 @@ function initShopAndBag() {
     if (state.bag.length === 0) {
       bagItemsEl.innerHTML = `
         <div class="bag-empty">
-          <span class="mono-label">EMPTY BAG</span>
-          <p>Choose a 500ml or 250ml case to experience 9.0+ pH hydrogen-rich hydration.</p>
+          <span class="eyebrow">Your Bag is Empty</span>
+          <p>Choose a 500ml or 250ml case for fresh 9.0+ pH hydrogen-rich hydration.</p>
         </div>
       `;
       bagSubtotalEl.textContent = '£0.00';
@@ -668,7 +670,7 @@ function initFaqAndMobileNav() {
 }
 
 /* --------------------------------------------------------------------------
-   5. UK POSTCODE DELIVERY CHECKER (Manchester 15-Mile M1 Radius vs UK-Wide)
+   5. UK POSTCODE DELIVERY CHECKER
    -------------------------------------------------------------------------- */
 function initPostcodeChecker() {
   const form = document.getElementById('postcode-form');
@@ -676,16 +678,7 @@ function initPostcodeChecker() {
   const result = document.getElementById('postcode-result');
   if (!form || !input || !result) return;
 
-  // Outward postcode prefixes covering ~15 miles around central Manchester (M1) & Bury (BL9)
-  const localPrefixes = [
-    /^M\d/,
-    /^BL[0-9]/,
-    /^OL[1-9]/,
-    /^SK[1-9]/,
-    /^WA(1[3-5]|[3])/,
-    /^WN[2-7]/,
-  ];
-
+  const localPrefixes = [/^M\d/, /^BL[0-9]/, /^OL[1-9]/, /^SK[1-9]/, /^WA(1[3-5]|3)/, /^WN[2-7]/];
   const ukPostcodePattern = /^[A-Z]{1,2}\d[A-Z\d]?\s*\d?[A-Z]{0,2}$/;
 
   form.addEventListener('submit', (e) => {
@@ -694,8 +687,8 @@ function initPostcodeChecker() {
 
     if (!raw || !ukPostcodePattern.test(raw)) {
       result.innerHTML = `
-        <span class="postcode-badge">ENTER A VALID UK POSTCODE</span>
-        <p class="postcode-detail">Try a UK postcode such as <strong>M1 1AE</strong>, <strong>BL9 5BJ</strong>, or <strong>SW1A 1AA</strong> to view dispatch options.</p>
+        <span class="postcode-badge">Enter a valid UK postcode</span>
+        <p class="postcode-detail">Try a postcode like <strong>M1 1AE</strong>, <strong>BL9 5BJ</strong>, or <strong>SW1A 1AA</strong> to view local or UK-wide dispatch.</p>
       `;
       return;
     }
@@ -704,15 +697,15 @@ function initPostcodeChecker() {
 
     if (isLocalManchester) {
       result.innerHTML = `
-        <span class="postcode-badge">GREATER MANCHESTER LOCAL ZONE · ${raw}</span>
+        <span class="postcode-badge">Greater Manchester Local Zone · ${raw}</span>
         <p class="postcode-detail">
           <strong>Local Van Delivery (Tue &amp; Fri):</strong> Order before 4:00 PM the day prior. <strong>FREE over £25</strong> and free on all subscriptions.<br/>
-          <strong>48hr Tracked FedEx (£2.50):</strong> Order before 12:00 PM noon for next-day / 48hr tracked dispatch.
+          <strong>48hr Tracked FedEx (£2.50):</strong> Order before 12:00 PM noon for fast tracked dispatch.
         </p>
       `;
     } else {
       result.innerHTML = `
-        <span class="postcode-badge">UK-WIDE TRACKED DELIVERY · ${raw}</span>
+        <span class="postcode-badge">UK-Wide Tracked Delivery · ${raw}</span>
         <p class="postcode-detail">
           <strong>FedEx Tracked (£2.50):</strong> Dispatched within 48 hours, arriving in up to <strong>2 working days</strong> with live email &amp; SMS tracking. <strong>FREE on all subscriptions.</strong>
         </p>
