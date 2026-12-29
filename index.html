@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AlkaLyfe — 9.0+ pH Hydrogen-Rich Alkaline Ionised Water | UK</title>
+  <meta name="description" content="AlkaLyfe is Manchester's ultra-pure, hydrogen-rich alkaline ionised water at pH 9.0+. Heavy-metal, fluoride, and chlorine free with zero additives. Delivered across the UK." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 44'%3E%3Cpath d='M18 2C18 2 4 17.4 4 27.6C4 35.55 10.27 42 18 42C25.73 42 32 35.55 32 27.6C32 17.4 18 2 18 2Z' fill='%2322C7E5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Subtle film grain texture overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Fixed Minimal Luxury Navigation -->
+  <header class="site-nav" id="site-nav">
+    <div class="nav-inner">
+      <a href="#hero" class="brand-lockup" aria-label="AlkaLyfe Home">
+        <svg class="brand-mark" viewBox="0 0 36 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="dropGrad" x1="18" y1="2" x2="18" y2="42" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#E6F8FC" />
+              <stop offset="48%" stop-color="#22C7E5" />
+              <stop offset="100%" stop-color="#0B6F8C" />
+            </linearGradient>
+          </defs>
+          <path d="M18 2C18 2 4 17.4 4 27.6C4 35.55 10.27 42 18 42C25.73 42 32 35.55 32 27.6C32 17.4 18 2 18 2Z" stroke="url(#dropGrad)" stroke-width="2.2" fill="rgba(34,199,229,0.08)" />
+          <path d="M18 11.5C15.2 15.8 11.5 21.3 11.5 26.2C11.5 30.2 14.5 33.4 18.5 33.4C21.8 33.4 24.4 31.1 24.8 28.2C22.4 29.8 19.2 29.7 17.4 27.9C15.7 26.1 15.9 22.8 18.4 20.6C19.6 19.6 21.2 19.3 22.5 19.7" stroke="url(#dropGrad)" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">ALKALYFE</span>
+          <span class="brand-sub">THE WAY OF LIFE</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#editions">Editions</a>
+        <a href="#story">The Story</a>
+        <a href="#standards">Standards</a>
+        <a href="#voices">Voices</a>
+        <a href="#faqs">FAQs</a>
+        <a href="#delivery">Delivery</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#ritual" class="btn-nav-subtle">Subscribe</a>
+        <button type="button" class="btn-bag" id="open-bag-btn" aria-label="Open shopping bag">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span>Bag</span>
+          <span class="bag-count" id="nav-bag-count">0</span>
+        </button>
+        <button type="button" class="btn-menu-mobile" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+      <a href="#editions" class="mobile-nav-link">Editions</a>
+      <a href="#story" class="mobile-nav-link">The Story</a>
+      <a href="#standards" class="mobile-nav-link">Standards</a>
+      <a href="#voices" class="mobile-nav-link">Voices</a>
+      <a href="#faqs" class="mobile-nav-link">FAQs</a>
+      <a href="#delivery" class="mobile-nav-link">UK Delivery</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         ACT 1: CINEMATIC WATER DROP -> BOTTLE MORPH HERO
+    ========================================================== -->
+    <section class="hero" id="hero">
+      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+      <div class="hero-ambient-glow" aria-hidden="true"></div>
+
+      <div class="hero-stage">
+        <div class="hero-meta-top">
+          <span class="mono-label">9.0+ pH ALKALINE IONISED WATER</span>
+          <span class="meta-divider" aria-hidden="true"></span>
+          <span class="mono-label">HYDROGEN RICH · MANCHESTER, UK</span>
+        </div>
+
+        <h1 class="hero-title" aria-label="Beyond Hydration">
+          <span class="hero-word hero-word-left" id="hero-word-left">BEYOND</span>
+          <span class="hero-word hero-word-right" id="hero-word-right">HYDRATION</span>
+        </h1>
+
+        <div class="hero-bottle-wrap" id="hero-bottle-wrap">
+          <div class="hero-bottle-halo" aria-hidden="true"></div>
+          <img
+            src="./assets/real-500ml-tight.webp"
+            alt="AlkaLyfe 9.0+ pH Hydrogen-Rich Alkaline Ionised Water 500ml bottle"
+            class="hero-bottle-img"
+            id="hero-bottle-img"
+            width="341"
+            height="1148"
+          />
+          <div class="hero-bottle-shadow" aria-hidden="true"></div>
+        </div>
+
+        <div class="hero-bottom-bar">
+          <div class="hero-tagline">
+            <p>Keep Hydrated. Stay Alkaline. Drink AlkaLyfe.</p>
+            <span class="hero-subnote">Zero additives · Fluoride &amp; heavy-metal free · Bottled to order</span>
+          </div>
+
+          <div class="hero-cta-group">
+            <a href="#editions" class="btn-primary">Explore Editions</a>
+            <button type="button" class="btn-ghost" id="replay-drop-btn" aria-label="Replay water drop animation">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+              </svg>
+              <span>Replay Drop</span>
+            </button>
+          </div>
+        </div>
+
+        <a href="#editions" class="scroll-cue" aria-label="Scroll to editions">
+          <span class="mono-label">SCROLL</span>
+          <span class="scroll-line"><span></span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACT 2: SCROLL-DRIVEN TWIN DROP EDITIONS SHOWCASE
+    ========================================================== -->
+    <section class="editions-section" id="editions">
+      <!-- Luminous liquid conduit & twin descending scroll drops -->
+      <div class="drop-conduit" id="drop-conduit" aria-hidden="true">
+        <svg class="conduit-svg" viewBox="0 0 1000 180" preserveAspectRatio="none">
+          <path class="conduit-track" d="M500 0 L500 58 C500 96 260 88 260 135 L260 180" />
+          <path class="conduit-track" d="M500 0 L500 58 C500 96 740 88 740 135 L740 180" />
+          <path class="conduit-fill" id="conduit-left" d="M500 0 L500 58 C500 96 260 88 260 135 L260 180" />
+          <path class="conduit-fill" id="conduit-right" d="M500 0 L500 58 C500 96 740 88 740 135 L740 180" />
+          <circle class="conduit-drop" id="drop-left" r="5" cx="500" cy="0" />
+          <circle class="conduit-drop" id="drop-right" r="5" cx="500" cy="0" />
+        </svg>
+      </div>
+
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="mono-label accent-text">01 — THE EDITIONS</span>
+          <h2 class="display-heading">TWO FORMATS. ONE PURE STANDARD.</h2>
+          <p class="section-lead">
+            Every case of AlkaLyfe is bottled, packed, and delivered to order — preserving crisp molecular hydrogen and a smooth 9.0+ alkaline finish.
+          </p>
+        </div>
+
+        <div class="editions-grid">
+          <!-- SKU 1: 24 x 500ml -->
+          <article class="edition-card" id="card-500ml" data-sku="500ml">
+            <div class="edition-visual edition-visual-500">
+              <span class="edition-index mono-label">EDITION 01 · 12 LITRES</span>
+              <div class="bottle-backlight" aria-hidden="true"></div>
+              <img
+                src="./assets/real-500ml-tight.webp"
+                alt="AlkaLyfe Alkaline Ionised Water 24 x 500ml bottle"
+                class="edition-bottle-img bottle-tall"
+                loading="lazy"
+                width="341"
+                height="1148"
+              />
+              <div class="bottle-floor-glow" aria-hidden="true"></div>
+              <div class="edition-specs-bar">
+                <span>pH 9.0+</span>
+                <span>H₂ RICH</span>
+                <span>24 × 500ML</span>
+              </div>
+            </div>
+
+            <div class="edition-body">
+              <div class="edition-title-row">
+                <div>
+                  <h3 class="edition-name">THE 500ML CASE</h3>
+                  <p class="edition-subtitle">Daily Performance &amp; Training · 24 Bottles</p>
+                </div>
+                <div class="edition-price-display">
+                  <span class="price-amount" data-price-display="500ml">£23.99</span>
+                  <span class="price-caption" data-price-caption="500ml">One-time case</span>
+                </div>
+              </div>
+
+              <p class="edition-desc">
+                Ultra-pure, hydrogen-rich ionised water at pH 9.0+. Engineered for training sessions, recovery, and sustained everyday clarity with a naturally smooth taste.
+              </p>
+
+              <div class="purchase-mode-toggle" role="tablist" aria-label="Purchase option for 500ml case">
+                <button type="button" class="mode-btn is-active" data-sku="500ml" data-mode="onetime" role="tab" aria-selected="true">
+                  <span>One-Time</span>
+                  <strong>£23.99</strong>
+                </button>
+                <button type="button" class="mode-btn" data-sku="500ml" data-mode="subscribe" role="tab" aria-selected="false">
+                  <span>Subscribe <em>Free Delivery</em></span>
+                  <strong>£21.99</strong>
+                </button>
+              </div>
+
+              <div class="frequency-wrap" data-freq-wrap="500ml" hidden>
+                <label class="freq-label" for="freq-500ml">Delivery Cadence</label>
+                <select id="freq-500ml" class="freq-select" data-freq-select="500ml">
+                  <option value="Every week">Every week</option>
+                  <option value="Every 2 weeks" selected>Every 2 weeks</option>
+                  <option value="Every 3 weeks">Every 3 weeks</option>
+                  <option value="Every month">Every month</option>
+                </select>
+              </div>
+
+              <button type="button" class="btn-add-case" data-add-sku="500ml">
+                <span>Add 500ml Case to Bag</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- SKU 2: 24 x 250ml -->
+          <article class="edition-card" id="card-250ml" data-sku="250ml">
+            <div class="edition-visual edition-visual-250">
+              <span class="edition-index mono-label">EDITION 02 · 6 LITRES</span>
+              <div class="bottle-backlight" aria-hidden="true"></div>
+              <img
+                src="./assets/real-250ml-tight.webp"
+                alt="AlkaLyfe Alkaline Ionised Water 24 x 250ml compact bottle"
+                class="edition-bottle-img bottle-compact"
+                loading="lazy"
+                width="534"
+                height="1074"
+              />
+              <div class="bottle-floor-glow" aria-hidden="true"></div>
+              <div class="edition-specs-bar">
+                <span>pH 9.0+</span>
+                <span>H₂ RICH</span>
+                <span>24 × 250ML</span>
+              </div>
+            </div>
+
+            <div class="edition-body">
+              <div class="edition-title-row">
+                <div>
+                  <h3 class="edition-name">THE 250ML CASE</h3>
+                  <p class="edition-subtitle">On-The-Go, Studio &amp; Hospitality · 24 Bottles</p>
+                </div>
+                <div class="edition-price-display">
+                  <span class="price-amount" data-price-display="250ml">£22.99</span>
+                  <span class="price-caption" data-price-caption="250ml">One-time case</span>
+                </div>
+              </div>
+
+              <p class="edition-desc">
+                The same pure 9.0+ pH hydrogen-rich water in a compact 250ml format. Built for commutes, boardrooms, recovery bags, and chilled hospitality service.
+              </p>
+
+              <div class="purchase-mode-toggle" role="tablist" aria-label="Purchase option for 250ml case">
+                <button type="button" class="mode-btn is-active" data-sku="250ml" data-mode="onetime" role="tab" aria-selected="true">
+                  <span>One-Time</span>
+                  <strong>£22.99</strong>
+                </button>
+                <button type="button" class="mode-btn" data-sku="250ml" data-mode="subscribe" role="tab" aria-selected="false">
+                  <span>Subscribe <em>Free Delivery</em></span>
+                  <strong>£20.99</strong>
+                </button>
+              </div>
+
+              <div class="frequency-wrap" data-freq-wrap="250ml" hidden>
+                <label class="freq-label" for="freq-250ml">Delivery Cadence</label>
+                <select id="freq-250ml" class="freq-select" data-freq-select="250ml">
+                  <option value="Every week">Every week</option>
+                  <option value="Every 2 weeks" selected>Every 2 weeks</option>
+                  <option value="Every 3 weeks">Every 3 weeks</option>
+                  <option value="Every month">Every month</option>
+                </select>
+              </div>
+
+              <button type="button" class="btn-add-case" data-add-sku="250ml">
+                <span>Add 250ml Case to Bag</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Subscription Ritual Bar -->
+        <div class="ritual-banner reveal-up" id="ritual">
+          <div class="ritual-copy">
+            <span class="mono-label accent-text">ALKALYFE SUBSCRIPTIONS</span>
+            <h3 class="ritual-heading">STAY REFRESHED WITH EACH SIP, EVERY DAY.</h3>
+            <p>
+              Automate your hydration ritual on a weekly, bi-weekly, tri-weekly, or monthly schedule. Every subscription unlocks member savings and complimentary UK delivery.
+            </p>
+          </div>
+          <ul class="ritual-perks">
+            <li>
+              <span class="perk-value">10% OFF</span>
+              <span class="perk-label">Website member savings</span>
+            </li>
+            <li>
+              <span class="perk-value">FREE UK</span>
+              <span class="perk-label">Delivery on all subscriptions</span>
+            </li>
+            <li>
+              <span class="perk-value">FLEXIBLE</span>
+              <span class="perk-label">Pause, skip, or edit anytime</span>
+            </li>
+          </ul>
+          <div class="ritual-actions">
+            <button type="button" class="btn-primary" id="quick-sub-500">Subscribe 500ml · £21.99</button>
+            <button type="button" class="btn-outline" id="quick-sub-250">Subscribe 250ml · £20.99</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACT 3: SCROLL-LIT ILLUMINATED BRAND STORY
+    ========================================================== -->
+    <section class="story-section" id="story">
+      <div class="story-sticky">
+        <div class="container story-container">
+          <div class="story-top-row">
+            <span class="mono-label accent-text">02 — OUR WAY OF LIFE</span>
+            <span class="mono-label" id="story-progress-readout">MANCHESTER · EST. 2016</span>
+          </div>
+
+          <p class="story-manifesto" id="story-manifesto">
+            AlkaLyfe was born in Manchester in 2016 from a shared passion for athletics, fitness, and real hydration. We craft water the way performance demands: multi-step purified, ionised to pH 9.0+, and enriched with molecular hydrogen — zero additives, zero shortcuts, pure fuel for optimal performance every single day.
+          </p>
+
+          <div class="story-metrics">
+            <div class="metric-item">
+              <span class="metric-num">2016</span>
+              <span class="metric-desc">Founded in Greater Manchester</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-num">9.0+</span>
+              <span class="metric-desc">Consistent Ionised Alkaline pH</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-num">30%</span>
+              <span class="metric-desc">Recycled BPA-Free rPET Bottles</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-num">100%</span>
+              <span class="metric-desc">Recyclable Bottles &amp; Packaging</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACT 4: FOUR STANDARDS. ZERO COMPROMISE.
+    ========================================================== -->
+    <section class="standards-section" id="standards">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="mono-label accent-text">03 — HOW WE POWER UP ALKALYFE</span>
+          <h2 class="display-heading">FOUR STANDARDS. ZERO COMPROMISE.</h2>
+          <p class="section-lead">
+            Carefully selected natural water supplies elevated through multi-step filtration and advanced ionisation — removing contaminants while preserving natural minerals.
+          </p>
+        </div>
+
+        <div class="standards-grid">
+          <article class="standard-card reveal-up">
+            <div class="standard-media">
+              <img src="./assets/pillar-hydrogen.webp" alt="Microscopic luminous hydrogen bubbles rising in pure water" width="960" height="720" />
+            </div>
+            <div class="standard-content">
+              <span class="standard-tag mono-label">01 · MOLECULAR H₂</span>
+              <h3>HYDROGEN RICH</h3>
+              <p>Enriched with dissolved hydrogen for antioxidant benefits that support energy, cellular performance, and faster post-exercise recovery.</p>
+            </div>
+          </article>
+
+          <article class="standard-card reveal-up">
+            <div class="standard-media">
+              <img src="./assets/pillar-ionised.webp" alt="Luminous pure water droplet hovering above concentric glassy ripples" width="960" height="720" />
+            </div>
+            <div class="standard-content">
+              <span class="standard-tag mono-label">02 · ALKALINE BALANCE</span>
+              <h3>IONISED TO pH 9.0+</h3>
+              <p>Ionised to achieve a consistently high alkaline pH of 9.0+, promoting internal balance, hydration efficiency, and everyday digestive comfort.</p>
+            </div>
+          </article>
+
+          <article class="standard-card reveal-up">
+            <div class="standard-media">
+              <img src="./assets/pillar-filtration.webp" alt="Crystal clear water cascading over polished black basalt mineral stones" width="960" height="720" />
+            </div>
+            <div class="standard-content">
+              <span class="standard-tag mono-label">03 · MULTI-STEP FILTRATION</span>
+              <h3>ULTRA PURIFIED</h3>
+              <p>Stripped clean of heavy metals, fluoride, and chlorine while naturally preserving essential minerals for smooth absorption.</p>
+            </div>
+          </article>
+
+          <article class="standard-card reveal-up">
+            <div class="standard-media">
+              <img src="./assets/pillar-pour.webp" alt="Pure crystalline alkaline water pouring into a minimalist glass tumbler" width="960" height="720" />
+            </div>
+            <div class="standard-content">
+              <span class="standard-tag mono-label">04 · NOTHING ARTIFICIAL</span>
+              <h3>ZERO ADDITIVES</h3>
+              <p>No chemicals, no sweeteners, no gimmicks — just clean, crisp water ideal for daily hydration, training, cooking, and smoother tea and coffee.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACT 5: VOICES, STOCKIST PARTNERS & FAQS
+    ========================================================== -->
+    <section class="voices-section" id="voices">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="mono-label accent-text">04 — COMMUNITY &amp; PARTNERS</span>
+          <h2 class="display-heading">BUILT FOR DAILY PERFORMANCE.</h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <blockquote class="voice-card reveal-up">
+            <p class="voice-quote">
+              “Loving this man — feeling so energised all the time.”
+            </p>
+            <footer class="voice-meta">
+              <span class="voice-author">Tyler River</span>
+              <span class="voice-role mono-label">BOXER</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="voice-card reveal-up">
+            <p class="voice-quote">
+              “Just thought I’d message and say that water is amazing! I’ve been suffering from acid reflux and have been reading about drinking a more alkaline-based water to help neutralise the stomach, and it’s certainly helped!”
+            </p>
+            <footer class="voice-meta">
+              <span class="voice-author">Nina</span>
+              <span class="voice-role mono-label">NUTRITIONIST</span>
+            </footer>
+          </blockquote>
+        </div>
+
+        <!-- Real Partner / Client Strip -->
+        <div class="partners-strip reveal-up">
+          <span class="partners-label mono-label">TRUSTED BY PARTNERS &amp; STUDIOS</span>
+          <div class="partners-logos">
+            <span class="partner-mark">REG GYM</span>
+            <span class="partner-sep" aria-hidden="true"></span>
+            <span class="partner-mark">30G</span>
+            <span class="partner-sep" aria-hidden="true"></span>
+            <span class="partner-mark">BANDO BOXES</span>
+            <span class="partner-sep" aria-hidden="true"></span>
+            <span class="partner-mark">RISE &amp; ROAST</span>
+          </div>
+        </div>
+
+        <!-- Refined Editorial FAQs -->
+        <div class="faq-block" id="faqs">
+          <div class="faq-intro reveal-up">
+            <span class="mono-label accent-text">05 — QUESTIONS</span>
+            <h2 class="display-heading">EVERY DETAIL, CLARIFIED.</h2>
+            <p class="section-lead">
+              From how we source and ionise our water to storage guidance and sustainable packaging.
+            </p>
+          </div>
+
+          <div class="faq-list reveal-up" id="faq-list">
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>What makes AlkaLyfe different from regular bottled water?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-panel">
+                <p>AlkaLyfe is purified through multi-step filtration to remove heavy metals, fluoride, and chlorine while preserving natural minerals, then ionised to pH 9.0+ and enriched with hydrogen for antioxidant support, smoother taste, and faster hydration.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Is pH 9.0+ alkaline water safe for everyday drinking?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-panel">
+                <p>Yes. AlkaLyfe is completely chemical-free with zero additives or artificial ingredients, making it clean and suitable for daily drinking by children, adults, and athletes alike.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Does it have any flavour, and can I use it for tea, coffee, or cooking?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-panel">
+                <p>There are zero artificial flavours — just a naturally smooth, crisp finish. Many customers also use AlkaLyfe for cooking and brewing tea or coffee to enhance natural flavours and reduce bitterness.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>How should I store my AlkaLyfe bottles?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-panel">
+                <p>Store in a cool, dry place away from direct sunlight and extreme heat. Once opened, consume within a few days and refrigerate for an even crisper taste.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Are AlkaLyfe bottles recyclable and BPA-free?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-panel">
+                <p>Yes. Our BPA-free bottles are crafted with 30% recycled plastic, and 100% of AlkaLyfe bottles and outer packaging are fully recyclable.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>How do UK delivery and subscriptions work?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-panel">
+                <p>Within 15 miles of Manchester M1, we offer local van delivery every Tuesday and Friday (order by 4:00 PM the day before; free on orders over £25 and on all subscriptions). Across the rest of the UK, we ship via tracked FedEx (£2.50, or free on all subscriptions) in up to 2 working days. Subscriptions can be paused, skipped, edited, or cancelled with 14 days’ notice before your next billing date.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACT 6: CLOSING COUNTER SCENE — DELIVERY & WHERE TO BUY
+    ========================================================== -->
+    <section class="delivery-scene" id="delivery">
+      <div class="delivery-bg-wrap" aria-hidden="true">
+        <img
+          src="./assets/closing-counter.webp"
+          alt="Three chilled AlkaLyfe alkaline water bottles standing on a wet dark slate counter"
+          class="delivery-bg-img"
+          width="1400"
+          height="788"
+        />
+        <div class="delivery-scrim"></div>
+      </div>
+
+      <div class="container delivery-inner">
+        <div class="delivery-glass-card reveal-up">
+          <span class="mono-label accent-text">06 — WHERE TO BUY &amp; DISPATCH</span>
+          <h2 class="delivery-heading">UK DELIVERY</h2>
+          <p class="delivery-lead">
+            Enter your UK postcode to check Manchester local van runs (Tue &amp; Fri) or tracked UK-wide FedEx dispatch.
+          </p>
+
+          <form class="postcode-form" id="postcode-form" novalidate>
+            <label for="postcode-input" class="sr-only">UK Postcode</label>
+            <input
+              type="text"
+              id="postcode-input"
+              class="postcode-input"
+              placeholder="e.g. M1 1AE or BL9 5BJ"
+              autocomplete="postal-code"
+              maxlength="10"
+            />
+            <button type="submit" class="btn-postcode">CHECK</button>
+          </form>
+
+          <div class="postcode-result" id="postcode-result" aria-live="polite">
+            <div class="postcode-default-notes">
+              <div class="delivery-tier">
+                <span class="mono-label">LOCAL · 15 MILES OF M1</span>
+                <strong>Tue &amp; Fri Van Delivery · Free over £25</strong>
+              </div>
+              <div class="delivery-tier">
+                <span class="mono-label">UK-WIDE TRACKED</span>
+                <strong>48hr FedEx · £2.50 (Free on Subscriptions)</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="delivery-contact-strip">
+            <div>
+              <span class="mono-label">HEADQUARTERS</span>
+              <p>Fern Hill Business Centre, Todd St, Bury BL9 5BJ</p>
+            </div>
+            <div>
+              <span class="mono-label">ENQUIRIES · MON–FRI 9:00–17:30</span>
+              <p>
+                <a href="mailto:info@alkalyfe.co.uk">info@alkalyfe.co.uk</a>
+                <span class="dot-sep">·</span>
+                <a href="https://www.instagram.com/alkalyfeuk/" target="_blank" rel="noopener noreferrer">@alkalyfeuk</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Architectural Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">ALKALYFE</span>
+        <p>Keep Hydrated. Stay Alkaline. Drink AlkaLyfe — The Way of Life.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#editions">Shop Editions</a>
+        <a href="#story">About Us</a>
+        <a href="#standards">The Science</a>
+        <a href="#faqs">FAQs</a>
+        <a href="#delivery">Delivery Policy</a>
+        <a href="https://www.instagram.com/alkalyfeuk/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+
+      <div class="footer-meta mono-label">
+        <span>© 2026 ALKALYFE UK</span>
+        <span>BURY, GREATER MANCHESTER · BL9 5BJ</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Slide-Over Shopping Bag Drawer -->
+  <div class="bag-backdrop" id="bag-backdrop" hidden></div>
+  <aside class="bag-drawer" id="bag-drawer" aria-label="Shopping bag" aria-hidden="true">
+    <div class="bag-header">
+      <div>
+        <span class="mono-label accent-text">YOUR ORDER</span>
+        <h3>SHOPPING BAG</h3>
+      </div>
+      <button type="button" class="bag-close" id="close-bag-btn" aria-label="Close bag">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="bag-shipping-bar" id="bag-shipping-bar">
+      <p id="bag-shipping-text">Free UK delivery on orders over £25 or any subscription.</p>
+      <div class="shipping-track"><span id="bag-shipping-fill"></span></div>
+    </div>
+
+    <div class="bag-items" id="bag-items">
+      <!-- Populated dynamically -->
+    </div>
+
+    <div class="bag-footer" id="bag-footer">
+      <div class="bag-totals">
+        <div class="bag-row">
+          <span>Subtotal</span>
+          <strong id="bag-subtotal">£0.00</strong>
+        </div>
+        <div class="bag-row">
+          <span>UK Delivery</span>
+          <strong id="bag-delivery">£2.50</strong>
+        </div>
+        <div class="bag-row bag-row-total">
+          <span>Estimated Total</span>
+          <strong id="bag-total">£0.00</strong>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary btn-checkout" id="bag-checkout-btn">Proceed to Checkout</button>
+
+      <div class="checkout-toast" id="checkout-toast" hidden>
+        <strong>Order Summary Ready</strong>
+        <p>This is a live interactive redesign preview for AlkaLyfe. Connect your WooCommerce or Shopify checkout endpoint to process live payments.</p>
+      </div>
+
+      <div class="payment-methods mono-label" aria-label="Accepted payment methods">
+        <span>APPLE PAY</span>
+        <span>GOOGLE PAY</span>
+        <span>SHOP PAY</span>
+        <span>VISA</span>
+        <span>MASTERCARD</span>
+        <span>AMEX</span>
+        <span>PAYPAL</span>
+      </div>
+    </div>
+  </aside>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
