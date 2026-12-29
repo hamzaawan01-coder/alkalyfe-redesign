@@ -1,0 +1,1526 @@
+{
+  "content": [
+    {
+      "id": "1d7e2b8",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "full_width",
+        "gap": "no",
+        "padding": {
+          "unit": "px",
+          "top": "0",
+          "right": "0",
+          "bottom": "0",
+          "left": "0"
+        },
+        "css_classes": "alk-sec"
+      },
+      "elements": [
+        {
+          "id": "96f56dc",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100,
+            "padding": {
+              "unit": "px",
+              "top": "0",
+              "right": "0",
+              "bottom": "0",
+              "left": "0"
+            }
+          },
+          "elements": [
+            {
+              "id": "d8bf82c",
+              "elType": "widget",
+              "widgetType": "html",
+              "settings": {
+                "html": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap\" rel=\"stylesheet\">\n<style>\n  :root {\n    --alk-ivory: #f8fbfd;\n    --alk-sand: #f6f2ea;\n    --alk-mist: #eaf6fa;\n    --alk-ocean: #063852;\n    --alk-ocean-mid: #0a5f82;\n    --alk-aqua: #0c8db5;\n    --alk-ink: #07283b;\n    --alk-body: #36566a;\n    --alk-serif: 'Fraunces', Georgia, serif;\n    --alk-sans: 'Plus Jakarta Sans', system-ui, sans-serif;\n  }\n  .alk-page-root, .elementor-section.alk-sec {\n    font-family: var(--alk-sans);\n    color: var(--alk-ink);\n  }\n  .alk-serif h1, .alk-serif h2, .alk-serif h3, .alk-serif .elementor-heading-title {\n    font-family: var(--alk-serif) !important;\n  }\n  .alk-eyebrow .elementor-heading-title {\n    font-family: var(--alk-sans) !important;\n    font-size: 12px !important;\n    font-weight: 700 !important;\n    letter-spacing: 0.16em !important;\n    text-transform: uppercase !important;\n    color: var(--alk-aqua) !important;\n  }\n  .alk-eyebrow-light .elementor-heading-title {\n    color: #a6ecfb !important;\n  }\n  /* Floating Sea-Glass Navbar */\n  .alk-nav {\n    position: sticky;\n    top: 0;\n    z-index: 99;\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 16px;\n    padding: 14px 28px;\n    background: rgba(255, 255, 255, 0.9);\n    backdrop-filter: blur(16px);\n    -webkit-backdrop-filter: blur(16px);\n    border-bottom: 1px solid rgba(7, 40, 59, 0.08);\n    font-family: var(--alk-sans);\n  }\n  .alk-nav-brand {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    text-decoration: none;\n    color: var(--alk-ink);\n  }\n  .alk-nav-brand img { width: 34px; height: auto; }\n  .alk-nav-brand strong { font-family: var(--alk-serif); font-size: 20px; display: block; line-height: 1; }\n  .alk-nav-brand small { font-family: var(--alk-serif); font-style: italic; font-size: 11px; color: var(--alk-body); }\n  .alk-nav-links { display: flex; gap: 22px; flex-wrap: wrap; }\n  .alk-nav-links a { text-decoration: none; color: var(--alk-body); font-size: 14px; font-weight: 500; }\n  .alk-nav-links a:hover { color: var(--alk-aqua); }\n  .alk-nav-cta {\n    padding: 9px 18px;\n    border-radius: 999px;\n    background: var(--alk-ocean);\n    color: #fff !important;\n    text-decoration: none;\n    font-size: 13px;\n    font-weight: 600;\n  }\n  /* Hero Ocean Stage */\n  .alk-hero-sec {\n    position: relative !important;\n    overflow: hidden !important;\n    min-height: 88vh;\n    display: flex;\n    align-items: center;\n  }\n  .alk-hero-canvas {\n    position: absolute;\n    inset: 0;\n    width: 100%;\n    height: 100%;\n    pointer-events: none;\n    z-index: 2;\n  }\n  .alk-hero-bottle img {\n    max-height: 460px !important;\n    width: auto !important;\n    margin: 0 auto;\n    filter: drop-shadow(0 28px 42px rgba(4, 44, 68, 0.45));\n    animation: alkFloat 5.5s ease-in-out infinite;\n  }\n  @keyframes alkFloat {\n    0%, 100% { transform: translateY(0px); }\n    50% { transform: translateY(-10px); }\n  }\n  .alk-wave-wrap { line-height: 0; width: 100%; overflow: hidden; }\n  .alk-wave-wrap svg { width: 100%; height: 74px; display: block; }\n  /* Edition Cards */\n  .alk-card {\n    background: #ffffff;\n    border: 1px solid rgba(7, 40, 59, 0.09);\n    border-radius: 24px !important;\n    box-shadow: 0 22px 52px rgba(6, 56, 82, 0.07);\n    overflow: hidden;\n    transition: transform 0.35s ease, box-shadow 0.35s ease;\n  }\n  .alk-card:hover {\n    transform: translateY(-4px);\n    box-shadow: 0 28px 66px rgba(6, 56, 82, 0.12);\n  }\n  .alk-bottle-stage {\n    background: linear-gradient(180deg, #dff3fa 0%, #eef9fd 60%, #ffffff 100%);\n    padding: 36px 20px 24px !important;\n    border-radius: 20px;\n  }\n  .alk-bottle-stage img {\n    max-height: 320px !important;\n    width: auto !important;\n    margin: 0 auto;\n    filter: drop-shadow(0 18px 26px rgba(6, 56, 82, 0.18));\n  }\n  .alk-bottle-stage-250 img {\n    max-height: 265px !important;\n  }\n  /* Standards Photography Cards */\n  .alk-pillar-card {\n    border-radius: 22px !important;\n    overflow: hidden;\n    background: #ffffff;\n    border: 1px solid rgba(7, 40, 59, 0.08);\n    box-shadow: 0 18px 44px rgba(6, 56, 82, 0.08);\n  }\n  .alk-pillar-card img {\n    height: 270px !important;\n    width: 100% !important;\n    object-fit: cover !important;\n    border-radius: 16px;\n  }\n  /* Story Illuminated Words */\n  .alk-story-word {\n    color: rgba(226, 246, 253, 0.28);\n    transition: color 0.35s ease;\n  }\n  .alk-story-word.is-lit { color: #ffffff; }\n  .alk-story-word.is-gold.is-lit { color: #f5d896; font-style: italic; }\n  /* Interactive Postcode Widget */\n  .alk-postcode-box {\n    background: rgba(255,255,255,0.92);\n    backdrop-filter: blur(18px);\n    border-radius: 24px;\n    padding: 32px;\n    box-shadow: 0 28px 70px rgba(4, 42, 64, 0.24);\n  }\n  .alk-postcode-form {\n    display: flex;\n    gap: 8px;\n    padding: 6px;\n    background: #fff;\n    border: 1.5px solid rgba(7,40,59,0.18);\n    border-radius: 999px;\n    margin-top: 16px;\n  }\n  .alk-postcode-form input {\n    flex: 1;\n    border: none;\n    outline: none;\n    padding: 10px 14px;\n    font-size: 14px;\n    font-weight: 600;\n    text-transform: uppercase;\n    background: transparent;\n    color: var(--alk-ink);\n  }\n  .alk-postcode-form button {\n    padding: 10px 22px;\n    border-radius: 999px;\n    border: none;\n    background: var(--alk-ocean);\n    color: #fff;\n    font-weight: 600;\n    font-size: 13px;\n    cursor: pointer;\n  }\n  .alk-postcode-form button:hover { background: var(--alk-aqua); }\n  .alk-postcode-res {\n    margin-top: 14px;\n    padding: 14px 16px;\n    border-radius: 14px;\n    background: var(--alk-mist);\n    font-size: 14px;\n    color: var(--alk-body);\n    line-height: 1.55;\n  }\n  .alk-trio-wrap {\n    display: flex;\n    align-items: flex-end;\n    justify-content: center;\n    padding: 16px 0;\n  }\n  .alk-trio-wrap img {\n    object-fit: contain;\n    filter: drop-shadow(0 24px 36px rgba(4, 42, 64, 0.4));\n  }\n  .alk-sub-toggle {\n    display: grid;\n    grid-template-columns: 1fr 1fr;\n    gap: 8px;\n    background: var(--alk-mist);\n    padding: 5px;\n    border-radius: 12px;\n    margin: 12px 0;\n  }\n  .alk-sub-btn {\n    border: 1.5px solid transparent;\n    background: transparent;\n    border-radius: 9px;\n    padding: 9px 12px;\n    text-align: left;\n    cursor: pointer;\n    font-family: var(--alk-sans);\n    font-size: 13px;\n    color: var(--alk-body);\n  }\n  .alk-sub-btn strong { display: block; color: var(--alk-ink); font-size: 15px; }\n  .alk-sub-btn.is-active {\n    background: #fff;\n    border-color: rgba(12, 141, 181, 0.35);\n    box-shadow: 0 4px 10px rgba(6, 56, 82, 0.08);\n  }\n  .alk-buy-btn {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    width: 100%;\n    padding: 14px 20px;\n    border-radius: 12px;\n    background: var(--alk-ocean);\n    color: #fff !important;\n    text-decoration: none !important;\n    font-weight: 600;\n    font-size: 14px;\n    margin-top: 8px;\n  }\n  .alk-buy-btn:hover { background: var(--alk-aqua); }\n  @media (max-width: 768px) {\n    .alk-nav-links { display: none; }\n  }\n</style>\n<nav class=\"alk-nav\" aria-label=\"AlkaLyfe Navigation\">\n  <a href=\"#hero\" class=\"alk-nav-brand\">\n    <img src=\"https://hamzaawan01-coder.github.io/alkalyfe-redesign/assets/real-logo.webp\" alt=\"AlkaLyfe Logo\" />\n    <span><strong>AlkaLyfe</strong><small>the way of life</small></span>\n  </a>\n  <div class=\"alk-nav-links\">\n    <a href=\"#editions\">Shop Water</a>\n    <a href=\"#story\">Our Story</a>\n    <a href=\"#standards\">Pure Standards</a>\n    <a href=\"#voices\">Community</a>\n    <a href=\"#faqs\">FAQs</a>\n    <a href=\"#delivery\">UK Delivery</a>\n  </div>\n  <a href=\"/cart/\" class=\"alk-nav-cta\">View Basket</a>\n</nav>"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ee20cc5",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "boxed",
+        "gap": "default",
+        "_element_id": "hero",
+        "css_classes": "alk-sec alk-hero-sec",
+        "background_background": "classic",
+        "background_image": {
+          "url": "https://hamzaawan01-coder.github.io/alkalyfe-redesign/assets/hero-ocean.webp",
+          "id": ""
+        },
+        "background_position": "center center",
+        "background_size": "cover",
+        "background_overlay_background": "gradient",
+        "background_overlay_color": "rgba(5, 52, 76, 0.44)",
+        "background_overlay_color_b": "rgba(6, 56, 82, 0.56)",
+        "background_overlay_opacity": {
+          "unit": "px",
+          "size": 1
+        },
+        "padding": {
+          "unit": "px",
+          "top": "90",
+          "right": "24",
+          "bottom": "130",
+          "left": "24"
+        }
+      },
+      "elements": [
+        {
+          "id": "e698b21",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 35,
+            "content_position": "center",
+            "padding": {
+              "unit": "px",
+              "top": "20",
+              "right": "16",
+              "bottom": "20",
+              "left": "16"
+            }
+          },
+          "elements": [
+            {
+              "id": "dff07b5",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "9.0+ pH Alkaline Water",
+                "header_size": "p",
+                "align": "right",
+                "css_classes": "alk-eyebrow alk-eyebrow-light"
+              },
+              "elements": []
+            },
+            {
+              "id": "6746e8e",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Living",
+                "header_size": "h1",
+                "align": "right",
+                "title_color": "#FFFFFF",
+                "typography_typography": "custom",
+                "typography_font_family": "Fraunces",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 92
+                },
+                "typography_font_weight": "500",
+                "css_classes": "alk-serif"
+              },
+              "elements": []
+            },
+            {
+              "id": "2729a90",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p style='text-align:right;color:rgba(240,250,255,0.92);font-size:16px;'>Keep Hydrated. Stay Alkaline. Drink AlkaLyfe.<br/>Pure mineral balance &middot; Zero additives.</p>"
+              },
+              "elements": []
+            }
+          ]
+        },
+        {
+          "id": "6a21ccc",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 30,
+            "content_position": "center"
+          },
+          "elements": [
+            {
+              "id": "6511efb",
+              "elType": "widget",
+              "widgetType": "image",
+              "settings": {
+                "image": {
+                  "url": "https://hamzaawan01-coder.github.io/alkalyfe-redesign/assets/real-500ml-tight.webp",
+                  "id": ""
+                },
+                "image_size": "full",
+                "align": "center",
+                "css_classes": "alk-hero-bottle"
+              },
+              "elements": []
+            }
+          ]
+        },
+        {
+          "id": "c60b0ac",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 35,
+            "content_position": "center",
+            "padding": {
+              "unit": "px",
+              "top": "20",
+              "right": "16",
+              "bottom": "20",
+              "left": "16"
+            }
+          },
+          "elements": [
+            {
+              "id": "67625b1",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Hydrogen-Rich · Manchester UK",
+                "header_size": "p",
+                "align": "left",
+                "css_classes": "alk-eyebrow alk-eyebrow-light"
+              },
+              "elements": []
+            },
+            {
+              "id": "746bbe9",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "<em>Hydration</em>",
+                "header_size": "h2",
+                "align": "left",
+                "title_color": "#FFFFFF",
+                "typography_typography": "custom",
+                "typography_font_family": "Fraunces",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 92
+                },
+                "typography_font_weight": "400",
+                "css_classes": "alk-serif"
+              },
+              "elements": []
+            },
+            {
+              "id": "8c9285b",
+              "elType": "widget",
+              "widgetType": "button",
+              "settings": {
+                "text": "Shop Editions",
+                "link": {
+                  "url": "#editions"
+                },
+                "align": "left",
+                "button_text_color": "#063852",
+                "background_color": "#FFFFFF",
+                "border_radius": {
+                  "unit": "px",
+                  "top": "999",
+                  "right": "999",
+                  "bottom": "999",
+                  "left": "999"
+                },
+                "text_padding": {
+                  "unit": "px",
+                  "top": "15",
+                  "right": "30",
+                  "bottom": "15",
+                  "left": "30"
+                }
+              },
+              "elements": []
+            },
+            {
+              "id": "cd455e4",
+              "elType": "widget",
+              "widgetType": "html",
+              "settings": {
+                "html": "<canvas id=\"alk-el-canvas\" class=\"alk-hero-canvas\" aria-hidden=\"true\"></canvas>\n<div class=\"alk-wave-wrap\" style=\"position:absolute;bottom:-1px;left:0;right:0;z-index:5;\">\n  <svg viewBox=\"0 0 1440 100\" preserveAspectRatio=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n    <path fill=\"rgba(248,251,253,0.45)\" d=\"M0,45 C260,96 520,10 800,54 C1060,94 1280,28 1440,54 L1440,100 L0,100 Z\"></path>\n    <path fill=\"#f8fbfd\" d=\"M0,62 C290,14 570,98 890,54 C1150,16 1320,68 1440,58 L1440,100 L0,100 Z\"></path>\n  </svg>\n</div>"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "0705eb5",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "boxed",
+        "gap": "default",
+        "_element_id": "editions",
+        "css_classes": "alk-sec",
+        "background_background": "classic",
+        "background_color": "#f8fbfd",
+        "padding": {
+          "unit": "px",
+          "top": "72",
+          "right": "24",
+          "bottom": "88",
+          "left": "24"
+        }
+      },
+      "elements": [
+        {
+          "id": "4032e8f",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100
+          },
+          "elements": [
+            {
+              "id": "70f5b07",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "The Editions",
+                "header_size": "p",
+                "align": "center",
+                "css_classes": "alk-eyebrow"
+              },
+              "elements": []
+            },
+            {
+              "id": "3d022de",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Two Pure Formats. <em style='color:#0c8db5;font-weight:400;'>One Crisp Standard.</em>",
+                "header_size": "h2",
+                "align": "center",
+                "title_color": "#07283b",
+                "typography_typography": "custom",
+                "typography_font_family": "Fraunces",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 52
+                },
+                "css_classes": "alk-serif"
+              },
+              "elements": []
+            },
+            {
+              "id": "c2b2b38",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p style='text-align:center;max-width:600px;margin:0 auto 36px;color:#36566a;font-size:16px;'>Every case of AlkaLyfe is bottled, packed, and delivered to order &mdash; preserving crisp molecular hydrogen and a naturally smooth 9.0+ alkaline finish.</p>"
+              },
+              "elements": []
+            },
+            {
+              "id": "19e0ca1",
+              "elType": "section",
+              "isInner": true,
+              "settings": {
+                "layout": "boxed",
+                "gap": "extended"
+              },
+              "elements": [
+                {
+                  "id": "270bcc5",
+                  "elType": "column",
+                  "isInner": true,
+                  "settings": {
+                    "_column_size": 50,
+                    "css_classes": "alk-card",
+                    "padding": {
+                      "unit": "px",
+                      "top": "24",
+                      "right": "24",
+                      "bottom": "28",
+                      "left": "24"
+                    },
+                    "margin": {
+                      "unit": "px",
+                      "top": "0",
+                      "right": "12",
+                      "bottom": "24",
+                      "left": "0"
+                    }
+                  },
+                  "elements": [
+                    {
+                      "id": "44760c8",
+                      "elType": "widget",
+                      "widgetType": "image",
+                      "settings": {
+                        "image": {
+                          "url": "https://hamzaawan01-coder.github.io/alkalyfe-redesign/assets/real-500ml-tight.webp",
+                          "id": ""
+                        },
+                        "image_size": "full",
+                        "align": "center",
+                        "css_classes": "alk-bottle-stage"
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "4e9b59d",
+                      "elType": "widget",
+                      "widgetType": "heading",
+                      "settings": {
+                        "title": "The 500ml Case",
+                        "header_size": "h3",
+                        "title_color": "#07283b",
+                        "typography_typography": "custom",
+                        "typography_font_family": "Fraunces",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 30
+                        },
+                        "css_classes": "alk-serif"
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "23d6787",
+                      "elType": "widget",
+                      "widgetType": "text-editor",
+                      "settings": {
+                        "editor": "<p style='color:#36566a;font-size:15px;'><strong>24 &times; 500ml (12 Litres)</strong> &middot; Daily Performance &amp; Training.<br/>Ultra-pure, hydrogen-rich ionised water at pH 9.0+. Zero additives, heavy-metal &amp; fluoride free.</p>"
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "3d8009a",
+                      "elType": "widget",
+                      "widgetType": "html",
+                      "settings": {
+                        "html": "<div class=\"alk-sku-controls\" data-wc-id=\"702\" data-ot=\"23.99\" data-sub=\"21.99\">\n  <div class=\"alk-sub-toggle\">\n    <button type=\"button\" class=\"alk-sub-btn is-active\" data-mode=\"ot\">One-Time<strong>&pound;23.99</strong></button>\n    <button type=\"button\" class=\"alk-sub-btn\" data-mode=\"sub\">Subscribe &middot; Free Delivery<strong>&pound;21.99</strong></button>\n  </div>\n  <a href=\"/?add-to-cart=702\" class=\"alk-buy-btn\">Add 24 &times; 500ml Case to Basket &rarr;</a>\n</div>"
+                      },
+                      "elements": []
+                    }
+                  ]
+                },
+                {
+                  "id": "1c6f5f9",
+                  "elType": "column",
+                  "isInner": true,
+                  "settings": {
+                    "_column_size": 50,
+                    "css_classes": "alk-card",
+                    "padding": {
+                      "unit": "px",
+                      "top": "24",
+                      "right": "24",
+                      "bottom": "28",
+                      "left": "24"
+                    },
+                    "margin": {
+                      "unit": "px",
+                      "top": "0",
+                      "right": "0",
+                      "bottom": "24",
+                      "left": "12"
+                    }
+                  },
+                  "elements": [
+                    {
+                      "id": "e7e1632",
+                      "elType": "widget",
+                      "widgetType": "image",
+                      "settings": {
+                        "image": {
+                          "url": "https://hamzaawan01-coder.github.io/alkalyfe-redesign/assets/real-250ml-tight.webp",
+                          "id": ""
+                        },
+                        "image_size": "full",
+                        "align": "center",
+                        "css_classes": "alk-bottle-stage alk-bottle-stage-250"
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "ae93dd5",
+                      "elType": "widget",
+                      "widgetType": "heading",
+                      "settings": {
+                        "title": "The 250ml Case",
+                        "header_size": "h3",
+                        "title_color": "#07283b",
+                        "typography_typography": "custom",
+                        "typography_font_family": "Fraunces",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 30
+                        },
+                        "css_classes": "alk-serif"
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "bea74f9",
+                      "elType": "widget",
+                      "widgetType": "text-editor",
+                      "settings": {
+                        "editor": "<p style='color:#36566a;font-size:15px;'><strong>24 &times; 250ml (6 Litres)</strong> &middot; On-The-Go, Studio &amp; Hospitality.<br/>The same crisp 9.0+ pH hydrogen-rich water in an effortlessly portable compact bottle.</p>"
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "10a124e",
+                      "elType": "widget",
+                      "widgetType": "html",
+                      "settings": {
+                        "html": "<div class=\"alk-sku-controls\" data-wc-id=\"686\" data-ot=\"22.99\" data-sub=\"20.99\">\n  <div class=\"alk-sub-toggle\">\n    <button type=\"button\" class=\"alk-sub-btn is-active\" data-mode=\"ot\">One-Time<strong>&pound;22.99</strong></button>\n    <button type=\"button\" class=\"alk-sub-btn\" data-mode=\"sub\">Subscribe &middot; Free Delivery<strong>&pound;20.99</strong></button>\n  </div>\n  <a href=\"/?add-to-cart=686\" class=\"alk-buy-btn\">Add 24 &times; 250ml Case to Basket &rarr;</a>\n</div>"
+                      },
+                      "elements": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "0493173",
+              "elType": "section",
+              "isInner": true,
+              "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "_element_id": "ritual",
+                "background_background": "gradient",
+                "background_color": "#f6f2ea",
+                "background_color_b": "#eef8fc",
+                "border_radius": {
+                  "unit": "px",
+                  "top": "24",
+                  "right": "24",
+                  "bottom": "24",
+                  "left": "24"
+                },
+                "padding": {
+                  "unit": "px",
+                  "top": "36",
+                  "right": "36",
+                  "bottom": "36",
+                  "left": "36"
+                },
+                "margin": {
+                  "unit": "px",
+                  "top": "24",
+                  "right": "0",
+                  "bottom": "0",
+                  "left": "0"
+                }
+              },
+              "elements": [
+                {
+                  "id": "353a7ac",
+                  "elType": "column",
+                  "isInner": true,
+                  "settings": {
+                    "_column_size": 60,
+                    "content_position": "center"
+                  },
+                  "elements": [
+                    {
+                      "id": "b4fbd2c",
+                      "elType": "widget",
+                      "widgetType": "heading",
+                      "settings": {
+                        "title": "Daily Ritual Subscriptions",
+                        "header_size": "p",
+                        "css_classes": "alk-eyebrow"
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "6e95fdf",
+                      "elType": "widget",
+                      "widgetType": "heading",
+                      "settings": {
+                        "title": "Stay refreshed with each sip, <em style='color:#0c8db5;font-weight:400;'>every day.</em>",
+                        "header_size": "h3",
+                        "title_color": "#07283b",
+                        "typography_typography": "custom",
+                        "typography_font_family": "Fraunces",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 34
+                        },
+                        "css_classes": "alk-serif"
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "fbca853",
+                      "elType": "widget",
+                      "widgetType": "text-editor",
+                      "settings": {
+                        "editor": "<p style='color:#36566a;'>10% off website member orders &middot; <strong>FREE UK Delivery</strong> on all subscriptions &middot; Weekly, 2-weekly, 3-weekly, or monthly schedule &middot; Pause or edit anytime.</p>"
+                      },
+                      "elements": []
+                    }
+                  ]
+                },
+                {
+                  "id": "2f51662",
+                  "elType": "column",
+                  "isInner": true,
+                  "settings": {
+                    "_column_size": 40,
+                    "content_position": "center"
+                  },
+                  "elements": [
+                    {
+                      "id": "c029338",
+                      "elType": "widget",
+                      "widgetType": "button",
+                      "settings": {
+                        "text": "Start 500ml Subscription (£21.99)",
+                        "link": {
+                          "url": "/product/alkalyfe-alkaline-ionised-water-12-x-500ml/"
+                        },
+                        "align": "right",
+                        "button_text_color": "#FFFFFF",
+                        "background_color": "#0c8db5",
+                        "border_radius": {
+                          "unit": "px",
+                          "top": "999",
+                          "right": "999",
+                          "bottom": "999",
+                          "left": "999"
+                        },
+                        "text_padding": {
+                          "unit": "px",
+                          "top": "16",
+                          "right": "26",
+                          "bottom": "16",
+                          "left": "26"
+                        }
+                      },
+                      "elements": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "29c96fd",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "boxed",
+        "gap": "default",
+        "_element_id": "story",
+        "css_classes": "alk-sec",
+        "background_background": "classic",
+        "background_image": {
+          "url": "https://hamzaawan01-coder.github.io/alkalyfe-redesign/assets/nat-hydrogen.webp",
+          "id": ""
+        },
+        "background_position": "center center",
+        "background_size": "cover",
+        "background_overlay_background": "gradient",
+        "background_overlay_color": "rgba(6, 66, 98, 0.86)",
+        "background_overlay_color_b": "rgba(9, 92, 128, 0.90)",
+        "background_overlay_opacity": {
+          "unit": "px",
+          "size": 1
+        },
+        "padding": {
+          "unit": "px",
+          "top": "110",
+          "right": "24",
+          "bottom": "110",
+          "left": "24"
+        }
+      },
+      "elements": [
+        {
+          "id": "454b646",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100
+          },
+          "elements": [
+            {
+              "id": "5d09859",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Our Way of Life · Born in Manchester · Est. 2016",
+                "header_size": "p",
+                "css_classes": "alk-eyebrow alk-eyebrow-light"
+              },
+              "elements": []
+            },
+            {
+              "id": "9869561",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p style='font-family:Fraunces,Georgia,serif;font-size:36px;line-height:1.38;color:#ffffff;max-width:960px;'>AlkaLyfe began in Manchester in 2016 from a shared passion for health, athletics, and real hydration. We craft water the way living well demands: naturally sourced, multi-step purified, ionised to pH 9.0+, and enriched with molecular hydrogen — zero additives, pure vitality for everyday performance.</p>"
+              },
+              "elements": []
+            },
+            {
+              "id": "b399c88",
+              "elType": "section",
+              "isInner": true,
+              "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "margin": {
+                  "unit": "px",
+                  "top": "36",
+                  "right": "0",
+                  "bottom": "0",
+                  "left": "0"
+                }
+              },
+              "elements": [
+                {
+                  "id": "57e3099",
+                  "elType": "column",
+                  "isInner": true,
+                  "settings": {
+                    "_column_size": 25
+                  },
+                  "elements": [
+                    {
+                      "id": "677525a",
+                      "elType": "widget",
+                      "widgetType": "heading",
+                      "settings": {
+                        "title": "2016",
+                        "header_size": "h3",
+                        "title_color": "#FFFFFF",
+                        "typography_typography": "custom",
+                        "typography_font_family": "Fraunces",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 42
+                        }
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "7b40c0b",
+                      "elType": "widget",
+                      "widgetType": "text-editor",
+                      "settings": {
+                        "editor": "<p style='color:rgba(226,246,253,0.85);font-size:14px;'>Founded in Greater Manchester</p>"
+                      },
+                      "elements": []
+                    }
+                  ]
+                },
+                {
+                  "id": "9e86d76",
+                  "elType": "column",
+                  "isInner": true,
+                  "settings": {
+                    "_column_size": 25
+                  },
+                  "elements": [
+                    {
+                      "id": "af7bbc0",
+                      "elType": "widget",
+                      "widgetType": "heading",
+                      "settings": {
+                        "title": "9.0+",
+                        "header_size": "h3",
+                        "title_color": "#FFFFFF",
+                        "typography_typography": "custom",
+                        "typography_font_family": "Fraunces",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 42
+                        }
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "23a0ac9",
+                      "elType": "widget",
+                      "widgetType": "text-editor",
+                      "settings": {
+                        "editor": "<p style='color:rgba(226,246,253,0.85);font-size:14px;'>Smooth Ionised Alkaline pH</p>"
+                      },
+                      "elements": []
+                    }
+                  ]
+                },
+                {
+                  "id": "1e710af",
+                  "elType": "column",
+                  "isInner": true,
+                  "settings": {
+                    "_column_size": 25
+                  },
+                  "elements": [
+                    {
+                      "id": "3d15567",
+                      "elType": "widget",
+                      "widgetType": "heading",
+                      "settings": {
+                        "title": "30%",
+                        "header_size": "h3",
+                        "title_color": "#FFFFFF",
+                        "typography_typography": "custom",
+                        "typography_font_family": "Fraunces",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 42
+                        }
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "4cf7bfe",
+                      "elType": "widget",
+                      "widgetType": "text-editor",
+                      "settings": {
+                        "editor": "<p style='color:rgba(226,246,253,0.85);font-size:14px;'>Recycled BPA-Free rPET Bottles</p>"
+                      },
+                      "elements": []
+                    }
+                  ]
+                },
+                {
+                  "id": "27cb815",
+                  "elType": "column",
+                  "isInner": true,
+                  "settings": {
+                    "_column_size": 25
+                  },
+                  "elements": [
+                    {
+                      "id": "5db328c",
+                      "elType": "widget",
+                      "widgetType": "heading",
+                      "settings": {
+                        "title": "100%",
+                        "header_size": "h3",
+                        "title_color": "#FFFFFF",
+                        "typography_typography": "custom",
+                        "typography_font_family": "Fraunces",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 42
+                        }
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "2addea4",
+                      "elType": "widget",
+                      "widgetType": "text-editor",
+                      "settings": {
+                        "editor": "<p style='color:rgba(226,246,253,0.85);font-size:14px;'>Recyclable Bottles &amp; Packaging</p>"
+                      },
+                      "elements": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b0beaf4",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "boxed",
+        "gap": "default",
+        "_element_id": "standards",
+        "css_classes": "alk-sec",
+        "background_background": "gradient",
+        "background_color": "#f6f2ea",
+        "background_color_b": "#f8fbfd",
+        "padding": {
+          "unit": "px",
+          "top": "88",
+          "right": "24",
+          "bottom": "88",
+          "left": "24"
+        }
+      },
+      "elements": [
+        {
+          "id": "6e5e35b",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100
+          },
+          "elements": [
+            {
+              "id": "bd7527e",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "How We Power Up AlkaLyfe",
+                "header_size": "p",
+                "css_classes": "alk-eyebrow"
+              },
+              "elements": []
+            },
+            {
+              "id": "06b4e62",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Four Standards. <em style='color:#0c8db5;font-weight:400;'>Zero Compromise.</em>",
+                "header_size": "h2",
+                "title_color": "#07283b",
+                "typography_typography": "custom",
+                "typography_font_family": "Fraunces",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 50
+                },
+                "css_classes": "alk-serif"
+              },
+              "elements": []
+            },
+            {
+              "id": "486aaa8",
+              "elType": "section",
+              "isInner": true,
+              "settings": {
+                "layout": "boxed",
+                "gap": "default"
+              },
+              "elements": [
+                {
+                  "id": "60bd225",
+                  "elType": "column",
+                  "isInner": true,
+                  "settings": {
+                    "_column_size": 50,
+                    "css_classes": "alk-pillar-card",
+                    "padding": {
+                      "unit": "px",
+                      "top": "20",
+                      "right": "20",
+                      "bottom": "24",
+                      "left": "20"
+                    },
+                    "margin": {
+                      "unit": "px",
+                      "top": "16",
+                      "right": "12",
+                      "bottom": "16",
+                      "left": "0"
+                    }
+                  },
+                  "elements": [
+                    {
+                      "id": "8423d8d",
+                      "elType": "widget",
+                      "widgetType": "image",
+                      "settings": {
+                        "image": {
+                          "url": "https://hamzaawan01-coder.github.io/alkalyfe-redesign/assets/nat-hydrogen.webp",
+                          "id": ""
+                        },
+                        "image_size": "full"
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "6399bff",
+                      "elType": "widget",
+                      "widgetType": "heading",
+                      "settings": {
+                        "title": "Hydrogen Rich (H₂)",
+                        "header_size": "h3",
+                        "title_color": "#07283b",
+                        "css_classes": "alk-serif"
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "0368995",
+                      "elType": "widget",
+                      "widgetType": "text-editor",
+                      "settings": {
+                        "editor": "<p style='color:#36566a;'>Enriched with dissolved hydrogen for antioxidant benefits that support natural energy, cellular vitality, and faster post-exercise recovery.</p>"
+                      },
+                      "elements": []
+                    }
+                  ]
+                },
+                {
+                  "id": "a51d983",
+                  "elType": "column",
+                  "isInner": true,
+                  "settings": {
+                    "_column_size": 50,
+                    "css_classes": "alk-pillar-card",
+                    "padding": {
+                      "unit": "px",
+                      "top": "20",
+                      "right": "20",
+                      "bottom": "24",
+                      "left": "20"
+                    },
+                    "margin": {
+                      "unit": "px",
+                      "top": "16",
+                      "right": "0",
+                      "bottom": "16",
+                      "left": "12"
+                    }
+                  },
+                  "elements": [
+                    {
+                      "id": "1d588d6",
+                      "elType": "widget",
+                      "widgetType": "image",
+                      "settings": {
+                        "image": {
+                          "url": "https://hamzaawan01-coder.github.io/alkalyfe-redesign/assets/nat-ionised.webp",
+                          "id": ""
+                        },
+                        "image_size": "full"
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "f307014",
+                      "elType": "widget",
+                      "widgetType": "heading",
+                      "settings": {
+                        "title": "Ionised to pH 9.0+",
+                        "header_size": "h3",
+                        "title_color": "#07283b",
+                        "css_classes": "alk-serif"
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "88fde3a",
+                      "elType": "widget",
+                      "widgetType": "text-editor",
+                      "settings": {
+                        "editor": "<p style='color:#36566a;'>Ionised to achieve a consistently smooth alkaline pH of 9.0+, helping neutralise everyday acidity and support optimal hydration efficiency.</p>"
+                      },
+                      "elements": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "d62c46b",
+              "elType": "section",
+              "isInner": true,
+              "settings": {
+                "layout": "boxed",
+                "gap": "default"
+              },
+              "elements": [
+                {
+                  "id": "a4fcbc1",
+                  "elType": "column",
+                  "isInner": true,
+                  "settings": {
+                    "_column_size": 50,
+                    "css_classes": "alk-pillar-card",
+                    "padding": {
+                      "unit": "px",
+                      "top": "20",
+                      "right": "20",
+                      "bottom": "24",
+                      "left": "20"
+                    },
+                    "margin": {
+                      "unit": "px",
+                      "top": "12",
+                      "right": "12",
+                      "bottom": "0",
+                      "left": "0"
+                    }
+                  },
+                  "elements": [
+                    {
+                      "id": "55272fb",
+                      "elType": "widget",
+                      "widgetType": "image",
+                      "settings": {
+                        "image": {
+                          "url": "https://hamzaawan01-coder.github.io/alkalyfe-redesign/assets/nat-filtration.webp",
+                          "id": ""
+                        },
+                        "image_size": "full"
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "5abc433",
+                      "elType": "widget",
+                      "widgetType": "heading",
+                      "settings": {
+                        "title": "Ultra Purified",
+                        "header_size": "h3",
+                        "title_color": "#07283b",
+                        "css_classes": "alk-serif"
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "0fcfece",
+                      "elType": "widget",
+                      "widgetType": "text-editor",
+                      "settings": {
+                        "editor": "<p style='color:#36566a;'>Multi-step filtration strips away heavy metals, fluoride, and chlorine while naturally preserving essential minerals.</p>"
+                      },
+                      "elements": []
+                    }
+                  ]
+                },
+                {
+                  "id": "f3877cc",
+                  "elType": "column",
+                  "isInner": true,
+                  "settings": {
+                    "_column_size": 50,
+                    "css_classes": "alk-pillar-card",
+                    "padding": {
+                      "unit": "px",
+                      "top": "20",
+                      "right": "20",
+                      "bottom": "24",
+                      "left": "20"
+                    },
+                    "margin": {
+                      "unit": "px",
+                      "top": "12",
+                      "right": "0",
+                      "bottom": "0",
+                      "left": "12"
+                    }
+                  },
+                  "elements": [
+                    {
+                      "id": "8c76d5f",
+                      "elType": "widget",
+                      "widgetType": "image",
+                      "settings": {
+                        "image": {
+                          "url": "https://hamzaawan01-coder.github.io/alkalyfe-redesign/assets/nat-splash.webp",
+                          "id": ""
+                        },
+                        "image_size": "full"
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "edb6e62",
+                      "elType": "widget",
+                      "widgetType": "heading",
+                      "settings": {
+                        "title": "Zero Additives · Bottled to Order",
+                        "header_size": "h3",
+                        "title_color": "#07283b",
+                        "css_classes": "alk-serif"
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "ea6e6c4",
+                      "elType": "widget",
+                      "widgetType": "text-editor",
+                      "settings": {
+                        "editor": "<p style='color:#36566a;'>No chemicals, no sweeteners, no artificial flavours — just pure, clean water for workouts, everyday hydration, cooking, and tea or coffee.</p>"
+                      },
+                      "elements": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ac95fc5",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "boxed",
+        "gap": "default",
+        "_element_id": "voices",
+        "css_classes": "alk-sec",
+        "background_background": "classic",
+        "background_color": "#f8fbfd",
+        "padding": {
+          "unit": "px",
+          "top": "84",
+          "right": "24",
+          "bottom": "88",
+          "left": "24"
+        }
+      },
+      "elements": [
+        {
+          "id": "0fde84b",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100
+          },
+          "elements": [
+            {
+              "id": "d08af5b",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Real People, Real Hydration",
+                "header_size": "p",
+                "align": "center",
+                "css_classes": "alk-eyebrow"
+              },
+              "elements": []
+            },
+            {
+              "id": "40d963f",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Loved Across <em style='color:#0c8db5;font-weight:400;'>Training &amp; Everyday Life.</em>",
+                "header_size": "h2",
+                "align": "center",
+                "title_color": "#07283b",
+                "typography_typography": "custom",
+                "typography_font_family": "Fraunces",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 46
+                },
+                "css_classes": "alk-serif"
+              },
+              "elements": []
+            },
+            {
+              "id": "3c28b8a",
+              "elType": "section",
+              "isInner": true,
+              "settings": {
+                "layout": "boxed",
+                "gap": "default"
+              },
+              "elements": [
+                {
+                  "id": "9392867",
+                  "elType": "column",
+                  "isInner": true,
+                  "settings": {
+                    "_column_size": 50,
+                    "css_classes": "alk-card",
+                    "padding": {
+                      "unit": "px",
+                      "top": "30",
+                      "right": "30",
+                      "bottom": "30",
+                      "left": "30"
+                    },
+                    "margin": {
+                      "unit": "px",
+                      "top": "16",
+                      "right": "12",
+                      "bottom": "16",
+                      "left": "0"
+                    }
+                  },
+                  "elements": [
+                    {
+                      "id": "4af8141",
+                      "elType": "widget",
+                      "widgetType": "text-editor",
+                      "settings": {
+                        "editor": "<p style='font-family:Fraunces,Georgia,serif;font-size:22px;color:#07283b;'>&ldquo;Loving this man &mdash; feeling so energised all the time.&rdquo;</p><p style='margin-top:16px;font-size:14px;color:#0c8db5;font-weight:700;'>Tyler River &middot; BOXER</p>"
+                      },
+                      "elements": []
+                    }
+                  ]
+                },
+                {
+                  "id": "7e047a1",
+                  "elType": "column",
+                  "isInner": true,
+                  "settings": {
+                    "_column_size": 50,
+                    "css_classes": "alk-card",
+                    "padding": {
+                      "unit": "px",
+                      "top": "30",
+                      "right": "30",
+                      "bottom": "30",
+                      "left": "30"
+                    },
+                    "margin": {
+                      "unit": "px",
+                      "top": "16",
+                      "right": "0",
+                      "bottom": "16",
+                      "left": "12"
+                    }
+                  },
+                  "elements": [
+                    {
+                      "id": "4948ff3",
+                      "elType": "widget",
+                      "widgetType": "text-editor",
+                      "settings": {
+                        "editor": "<p style='font-family:Fraunces,Georgia,serif;font-size:20px;color:#07283b;'>&ldquo;Just thought I&rsquo;d message and say that water is amazing! I&rsquo;ve been suffering from acid reflux and drinking alkaline water has certainly helped!&rdquo;</p><p style='margin-top:16px;font-size:14px;color:#0c8db5;font-weight:700;'>Nina &middot; NUTRITIONIST</p>"
+                      },
+                      "elements": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "f4878b0",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p style='text-align:center;margin:32px 0 48px;font-family:Fraunces,Georgia,serif;font-size:20px;color:#063852;letter-spacing:0.04em;'>Trusted by Partners: &nbsp; Reg Gym &nbsp;&bull;&nbsp; 30G &nbsp;&bull;&nbsp; Bando Boxes &nbsp;&bull;&nbsp; Rise &amp; Roast</p>"
+              },
+              "elements": []
+            },
+            {
+              "id": "f5988bb",
+              "elType": "section",
+              "isInner": true,
+              "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "_element_id": "faqs"
+              },
+              "elements": [
+                {
+                  "id": "bc40f5c",
+                  "elType": "column",
+                  "isInner": true,
+                  "settings": {
+                    "_column_size": 42,
+                    "padding": {
+                      "unit": "px",
+                      "top": "0",
+                      "right": "24",
+                      "bottom": "0",
+                      "left": "0"
+                    }
+                  },
+                  "elements": [
+                    {
+                      "id": "7fd44e6",
+                      "elType": "widget",
+                      "widgetType": "heading",
+                      "settings": {
+                        "title": "Questions & Answers",
+                        "header_size": "p",
+                        "css_classes": "alk-eyebrow"
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "2a251ae",
+                      "elType": "widget",
+                      "widgetType": "heading",
+                      "settings": {
+                        "title": "Every Drop, <em style='color:#0c8db5;font-weight:400;'>Clarified.</em>",
+                        "header_size": "h2",
+                        "title_color": "#07283b",
+                        "typography_typography": "custom",
+                        "typography_font_family": "Fraunces",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 42
+                        },
+                        "css_classes": "alk-serif"
+                      },
+                      "elements": []
+                    },
+                    {
+                      "id": "d6d2f08",
+                      "elType": "widget",
+                      "widgetType": "image",
+                      "settings": {
+                        "image": {
+                          "url": "https://hamzaawan01-coder.github.io/alkalyfe-redesign/assets/nat-ripple.webp",
+                          "id": ""
+                        },
+                        "image_size": "full",
+                        "image_border_radius": {
+                          "unit": "px",
+                          "top": "20",
+                          "right": "20",
+                          "bottom": "20",
+                          "left": "20"
+                        }
+                      },
+                      "elements": []
+                    }
+                  ]
+                },
+                {
+                  "id": "94331b2",
+                  "elType": "column",
+                  "isInner": true,
+                  "settings": {
+                    "_column_size": 58,
+                    "content_position": "center"
+                  },
+                  "elements": [
+                    {
+                      "id": "853771e",
+                      "elType": "widget",
+                      "widgetType": "accordion",
+                      "settings": {
+                        "tabs": [
+                          {
+                            "_id": "5022fc1",
+                            "tab_title": "What makes AlkaLyfe different from regular bottled water?",
+                            "tab_content": "<p>AlkaLyfe is purified through multi-step filtration to remove heavy metals, fluoride, and chlorine while preserving natural minerals, then ionised to pH 9.0+ and enriched with hydrogen for antioxidant support, smoother taste, and faster hydration.</p>"
+                          },
+                          {
+                            "_id": "78bcac2",
+                            "tab_title": "Is pH 9.0+ alkaline water safe for everyday drinking?",
+                            "tab_content": "<p>Yes. AlkaLyfe is completely chemical-free with zero additives or artificial ingredients, making it clean and suitable for daily drinking by children, adults, and athletes alike.</p>"
+                          },
+                          {
+                            "_id": "a1a03fe",
+                            "tab_title": "Does it have any flavour, and can I use it for tea, coffee, or cooking?",
+                            "tab_content": "<p>There are zero artificial flavours — just a naturally smooth, crisp finish. Many customers also use AlkaLyfe for cooking and brewing tea or coffee to enhance natural flavours and reduce bitterness.</p>"
+                          },
+                          {
+                            "_id": "756155f",
+                            "tab_title": "How should I store my AlkaLyfe bottles?",
+                            "tab_content": "<p>Store in a cool, dry place away from direct sunlight and extreme heat. Once opened, consume within a few days and refrigerate for an even crisper taste.</p>"
+                          },
+                          {
+                            "_id": "3b551e3",
+                            "tab_title": "Are AlkaLyfe bottles recyclable and BPA-free?",
+                            "tab_content": "<p>Yes. Our BPA-free bottles are crafted with 30% recycled plastic, and 100% of AlkaLyfe bottles and outer packaging are fully recyclable.</p>"
+                          },
+                          {
+                            "_id": "2f00f98",
+                            "tab_title": "How do UK delivery and subscriptions work?",
+                            "tab_content": "<p>Within 15 miles of Manchester M1, we offer local van delivery every Tuesday and Friday (order by 4:00 PM the day before; free over £25 and on all subscriptions). UK-wide orders ship via tracked FedEx (£2.50, or free on subscriptions) in up to 2 working days.</p>"
+                          }
+                        ],
+                        "title_color": "#07283b",
+                        "tab_active_color": "#0c8db5",
+                        "content_color": "#36566a"
+                      },
+                      "elements": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "687bfea",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "boxed",
+        "gap": "default",
+        "_element_id": "delivery",
+        "css_classes": "alk-sec",
+        "background_background": "classic",
+        "background_image": {
+          "url": "https://hamzaawan01-coder.github.io/alkalyfe-redesign/assets/hero-ocean.webp",
+          "id": ""
+        },
+        "background_position": "center center",
+        "background_size": "cover",
+        "background_overlay_background": "gradient",
+        "background_overlay_color": "rgba(6, 56, 82, 0.50)",
+        "background_overlay_color_b": "rgba(10, 108, 142, 0.36)",
+        "background_overlay_opacity": {
+          "unit": "px",
+          "size": 1
+        },
+        "padding": {
+          "unit": "px",
+          "top": "88",
+          "right": "24",
+          "bottom": "88",
+          "left": "24"
+        }
+      },
+      "elements": [
+        {
+          "id": "86f0f5e",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 50,
+            "content_position": "center"
+          },
+          "elements": [
+            {
+              "id": "7f30b3f",
+              "elType": "widget",
+              "widgetType": "html",
+              "settings": {
+                "html": "<div class=\"alk-postcode-box\">\n  <div style=\"font-size:12px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#0c8db5;margin-bottom:8px;\">Where to Buy &amp; Dispatch</div>\n  <h2 style=\"font-family:'Fraunces',Georgia,serif;font-size:38px;line-height:1.08;margin:0 0 10px;color:#07283b;\">Fresh to Your <em style=\"color:#0c8db5;font-weight:400;\">UK Doorstep.</em></h2>\n  <p style=\"font-size:15px;color:#36566a;margin:0;\">Enter your UK postcode to check Manchester Tuesday &amp; Friday van runs or tracked UK-wide FedEx delivery.</p>\n  <form class=\"alk-postcode-form\" id=\"alk-el-postcode-form\">\n    <input type=\"text\" id=\"alk-el-postcode-input\" placeholder=\"e.g. M1 1AE or BL9 5BJ\" maxlength=\"10\" aria-label=\"UK Postcode\" />\n    <button type=\"submit\">Check</button>\n  </form>\n  <div class=\"alk-postcode-res\" id=\"alk-el-postcode-res\">\n    <strong>Local (15 Miles of Manchester M1):</strong> Tue &amp; Fri Van Delivery &middot; Free over &pound;25.<br/>\n    <strong>UK-Wide Tracked:</strong> 48hr FedEx (&pound;2.50, or <strong>FREE</strong> on all subscriptions).\n  </div>\n  <div style=\"margin-top:18px;padding-top:14px;border-top:1px solid rgba(7,40,59,0.1);font-size:13px;color:#36566a;\">\n    <strong>Headquarters:</strong> Fern Hill Business Centre, Todd St, Bury BL9 5BJ<br/>\n    <strong>Enquiries (Mon&ndash;Fri 9:00&ndash;17:30):</strong> <a href=\"mailto:info@alkalyfe.co.uk\" style=\"color:#063852;font-weight:600;\">info@alkalyfe.co.uk</a> &middot; <a href=\"https://www.instagram.com/alkalyfeuk/\" target=\"_blank\" rel=\"noopener\" style=\"color:#063852;font-weight:600;\">@alkalyfeuk</a>\n  </div>\n</div>"
+              },
+              "elements": []
+            }
+          ]
+        },
+        {
+          "id": "65b708c",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 50,
+            "content_position": "center"
+          },
+          "elements": [
+            {
+              "id": "72a5b98",
+              "elType": "widget",
+              "widgetType": "html",
+              "settings": {
+                "html": "<div class=\"alk-trio-wrap\">\n  <img src=\"https://hamzaawan01-coder.github.io/alkalyfe-redesign/assets/real-500ml-tight.webp\" alt=\"AlkaLyfe 500ml Bottle\" style=\"height:320px;margin-right:-28px;transform:rotate(-3deg);opacity:0.95;\" />\n  <img src=\"https://hamzaawan01-coder.github.io/alkalyfe-redesign/assets/real-500ml-tight.webp\" alt=\"AlkaLyfe 500ml Bottle\" style=\"height:370px;z-index:2;\" />\n  <img src=\"https://hamzaawan01-coder.github.io/alkalyfe-redesign/assets/real-250ml-tight.webp\" alt=\"AlkaLyfe 250ml Bottle\" style=\"height:255px;margin-left:-20px;z-index:3;transform:rotate(2deg);\" />\n</div><script>\n(function(){\n  // 1. Sunlit Hero Water Drop + Ocean Ripples Canvas\n  const canvas = document.getElementById('alk-el-canvas');\n  if (canvas) {\n    const host = canvas.closest('.elementor-section') || canvas.parentElement;\n    const ctx = canvas.getContext('2d');\n    let w = 0, h = 0;\n    function resize() {\n      w = host.clientWidth; h = host.clientHeight;\n      canvas.width = w; canvas.height = h;\n    }\n    resize(); window.addEventListener('resize', resize);\n    const bubbles = Array.from({length: 34}, () => ({\n      x: Math.random(), y: Math.random(), r: 1.4 + Math.random()*2.6,\n      sp: 0.00025 + Math.random()*0.00045, a: 0.25 + Math.random()*0.4\n    }));\n    const start = performance.now();\n    let ripples = [], hit = false;\n    function loop(now) {\n      ctx.clearRect(0, 0, w, h);\n      const t = (now - start) / 1000;\n      const cx = w * 0.5, cy = h * 0.5;\n      if (t < 0.9) {\n        const p = Math.min(t / 0.85, 1);\n        const y = -20 + (cy + 20) * (p * p * (2.3 - 1.3 * p));\n        ctx.beginPath(); ctx.arc(cx, y, 10, 0, Math.PI * 2);\n        ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fill();\n      } else if (!hit) {\n        hit = true;\n        ripples.push({s: now, max: Math.min(w, h)*0.4}, {s: now+180, max: Math.min(w, h)*0.28});\n      }\n      ripples.forEach((rp) => {\n        const age = (now - rp.s)/1400;\n        if (age > 0 && age < 1) {\n          const r = 20 + rp.max * (1 - Math.pow(1 - age, 3));\n          ctx.beginPath(); ctx.ellipse(cx, cy + h*0.14, r, r*0.32, 0, 0, Math.PI*2);\n          ctx.strokeStyle = 'rgba(255,255,255,' + ((1-age)*0.65) + ')';\n          ctx.lineWidth = 2; ctx.stroke();\n        }\n      });\n      bubbles.forEach((b) => {\n        b.y -= b.sp; if (b.y < -0.05) { b.y = 1.05; b.x = Math.random(); }\n        ctx.beginPath(); ctx.arc(b.x*w, b.y*h, b.r, 0, Math.PI*2);\n        ctx.strokeStyle = 'rgba(255,255,255,' + b.a + ')'; ctx.stroke();\n      });\n      requestAnimationFrame(loop);\n    }\n    requestAnimationFrame(loop);\n  }\n\n  // 2. Scroll-Lit Story Words\n  const storyEl = document.querySelector('#story .elementor-widget-text-editor p');\n  if (storyEl) {\n    const hi = new Set(['AlkaLyfe','Manchester','2016','naturally','pH','9.0+,','molecular','hydrogen','vitality']);\n    const words = storyEl.textContent.trim().split(/\\s+/);\n    storyEl.innerHTML = words.map(w => '<span class=\"alk-story-word'+(hi.has(w)?' is-gold':'')+'\">'+w+' </span>').join('');\n    const spans = storyEl.querySelectorAll('.alk-story-word');\n    function lightStory() {\n      const rect = storyEl.getBoundingClientRect();\n      const vh = window.innerHeight;\n      const p = Math.min(Math.max((vh*0.85 - rect.top)/(vh*0.7), 0.15), 1);\n      const count = Math.floor(p * spans.length);\n      spans.forEach((s, i) => s.classList.toggle('is-lit', i <= count));\n    }\n    window.addEventListener('scroll', lightStory, {passive: true});\n    lightStory();\n  }\n\n  // 3. One-Time vs Subscribe WooCommerce Button Toggle\n  document.querySelectorAll('.alk-sku-controls').forEach((box) => {\n    const wcId = box.dataset.wcId;\n    const ot = box.dataset.ot;\n    const sub = box.dataset.sub;\n    const buyBtn = box.querySelector('.alk-buy-btn');\n    box.querySelectorAll('.alk-sub-btn').forEach((btn) => {\n      btn.addEventListener('click', () => {\n        box.querySelectorAll('.alk-sub-btn').forEach(b => b.classList.remove('is-active'));\n        btn.classList.add('is-active');\n        if (btn.dataset.mode === 'sub') {\n          buyBtn.textContent = 'Subscribe & Save (£' + sub + ' · Free Delivery) →';\n          buyBtn.href = '/?add-to-cart=' + wcId + '&alkalyfe_sub=1';\n        } else {\n          buyBtn.textContent = 'Add Case to Basket (£' + ot + ') →';\n          buyBtn.href = '/?add-to-cart=' + wcId;\n        }\n      });\n    });\n  });\n\n  // 4. UK Postcode Delivery Checker\n  const form = document.getElementById('alk-el-postcode-form');\n  const inp = document.getElementById('alk-el-postcode-input');\n  const res = document.getElementById('alk-el-postcode-res');\n  if (form && inp && res) {\n    const localRx = [/^M\\d/, /^BL[0-9]/, /^OL[1-9]/, /^SK[1-9]/, /^WA(1[3-5]|3)/, /^WN[2-7]/];\n    const ukRx = /^[A-Z]{1,2}\\d[A-Z\\d]?\\s*\\d?[A-Z]{0,2}$/;\n    form.addEventListener('submit', (e) => {\n      e.preventDefault();\n      const v = inp.value.trim().toUpperCase();\n      if (!v || !ukRx.test(v)) {\n        res.innerHTML = '<strong>Enter a valid UK postcode</strong> (e.g. M1 1AE, BL9 5BJ, or SW1A 1AA).';\n        return;\n      }\n      if (localRx.some(r => r.test(v))) {\n        res.innerHTML = '<strong>Greater Manchester Local Zone ('+v+'):</strong> Local Van Delivery every <strong>Tuesday &amp; Friday</strong> (4 PM day-before cut-off, <strong>FREE over &pound;25</strong> &amp; free on subscriptions) + 48hr Tracked FedEx (&pound;2.50).';\n      } else {\n        res.innerHTML = '<strong>UK-Wide Tracked Delivery ('+v+'):</strong> Shipped via <strong>Tracked FedEx (&pound;2.50)</strong> in up to 2 working days with SMS/email updates. <strong>FREE on all subscriptions.</strong>';\n      }\n    });\n  }\n})();\n</script>"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "page_settings": {
+    "template": "elementor_canvas",
+    "hide_title": "yes"
+  },
+  "version": "0.4",
+  "title": "AlkaLyfe — Sunlit Coastal Living Water (Elementor)",
+  "type": "page"
+}
