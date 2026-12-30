@@ -1,0 +1,376 @@
+{
+  "content": [
+    {
+      "id": "eccb5c3",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "full_width",
+        "gap": "no",
+        "padding": {
+          "unit": "px",
+          "top": "0",
+          "right": "0",
+          "bottom": "0",
+          "left": "0"
+        },
+        "css_classes": "alk-sec"
+      },
+      "elements": [
+        {
+          "id": "5cd62ce",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100,
+            "padding": {
+              "unit": "px",
+              "top": "0",
+              "right": "0",
+              "bottom": "0",
+              "left": "0"
+            }
+          },
+          "elements": [
+            {
+              "id": "1971371",
+              "elType": "widget",
+              "widgetType": "html",
+              "settings": {
+                "html": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap\" rel=\"stylesheet\">\n<style>\n  :root { --alk-ivory:#f8fbfd; --alk-sand:#f6f2ea; --alk-mist:#eaf6fa; --alk-ocean:#063852; --alk-aqua:#0c8db5; --alk-ink:#07283b; --alk-body:#36566a; --alk-serif:'Fraunces',Georgia,serif; --alk-sans:'Plus Jakarta Sans',system-ui,sans-serif; }\n  .elementor-section.alk-sec { font-family:var(--alk-sans); color:var(--alk-ink); }\n  .alk-serif .elementor-heading-title, .alk-serif h1, .alk-serif h2, .alk-serif h3 { font-family:var(--alk-serif) !important; }\n  .alk-eyebrow .elementor-heading-title { font-family:var(--alk-sans) !important; font-size:12px !important; font-weight:700 !important; letter-spacing:0.16em !important; text-transform:uppercase !important; color:var(--alk-aqua) !important; }\n  .alk-eyebrow-light .elementor-heading-title { color:#a6ecfb !important; }\n  .alk-ann { background:var(--alk-ocean); color:#e9f8fd; text-align:center; padding:8px 16px; font-size:13px; font-family:var(--alk-sans); }\n  .alk-ann a { color:#fff; text-decoration:none; } .alk-ann strong { color:#f5d896; }\n  .alk-nav { position:sticky; top:0; z-index:99; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 28px; background:rgba(255,255,255,0.92); backdrop-filter:blur(16px); border-bottom:1px solid rgba(7,40,59,0.08); font-family:var(--alk-sans); }\n  .alk-nav-brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--alk-ink); }\n  .alk-nav-brand img { width:26px; height:auto; }\n  .alk-nav-brand strong { font-family:var(--alk-serif); font-size:20px; display:block; line-height:1; }\n  .alk-nav-brand small { font-family:var(--alk-serif); font-style:italic; font-size:11px; color:var(--alk-body); }\n  .alk-nav-links { display:flex; gap:20px; flex-wrap:wrap; }\n  .alk-nav-links a { text-decoration:none; color:var(--alk-body); font-size:14px; font-weight:500; }\n  .alk-nav-links a:hover, .alk-nav-links a.is-cur { color:var(--alk-aqua); font-weight:700; }\n  .alk-nav-cta { padding:9px 18px; border-radius:999px; background:var(--alk-ocean); color:#fff !important; text-decoration:none; font-size:13px; font-weight:600; }\n  .alk-card { background:#fff; border:1px solid rgba(7,40,59,0.09); border-radius:22px !important; box-shadow:0 20px 48px rgba(6,56,82,0.06); overflow:hidden; }\n  .alk-bottle-stage { background:linear-gradient(180deg,#dff3fa 0%,#eef9fd 60%,#fff 100%); padding:32px 20px 20px !important; border-radius:18px; }\n  .alk-bottle-stage img { max-height:310px !important; width:auto !important; margin:0 auto; filter:drop-shadow(0 18px 26px rgba(6,56,82,0.18)); }\n  .alk-bottle-stage-250 img { max-height:255px !important; }\n  .alk-hero-bottle img { max-height:450px !important; width:auto !important; margin:0 auto; filter:drop-shadow(0 28px 42px rgba(4,44,68,0.45)); }\n  .alk-sub-toggle { display:grid; grid-template-columns:1fr 1fr; gap:8px; background:var(--alk-mist); padding:5px; border-radius:12px; margin:12px 0; }\n  .alk-sub-btn { border:1.5px solid transparent; background:transparent; border-radius:9px; padding:9px 12px; text-align:left; cursor:pointer; font-family:var(--alk-sans); font-size:13px; color:var(--alk-body); }\n  .alk-sub-btn strong { display:block; color:var(--alk-ink); font-size:15px; }\n  .alk-sub-btn.is-active { background:#fff; border-color:rgba(12,141,181,0.35); box-shadow:0 4px 10px rgba(6,56,82,0.08); }\n  .alk-pack-row { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:10px; }\n  .alk-pack-btn { padding:7px 4px; border-radius:9px; border:1.5px solid rgba(7,40,59,0.12); background:#fff; font-size:12px; font-weight:600; color:var(--alk-body); cursor:pointer; }\n  .alk-pack-btn.is-active { border-color:var(--alk-aqua); background:var(--alk-mist); color:var(--alk-ocean); }\n  .alk-buy-btn { display:flex; align-items:center; justify-content:center; width:100%; padding:13px 18px; border-radius:12px; background:var(--alk-ocean); color:#fff !important; text-decoration:none !important; font-weight:600; font-size:14px; }\n  .alk-buy-btn:hover { background:var(--alk-aqua); }\n  .alk-tbl-wrap { overflow-x:auto; border-radius:20px; background:#fff; border:1px solid rgba(7,40,59,0.09); box-shadow:0 18px 46px rgba(6,56,82,0.06); }\n  .alk-tbl { width:100%; min-width:600px; border-collapse:collapse; font-family:var(--alk-sans); font-size:14px; }\n  .alk-tbl th, .alk-tbl td { padding:15px 18px; border-bottom:1px solid rgba(7,40,59,0.08); text-align:left; }\n  .alk-tbl thead th { font-family:var(--alk-serif); font-size:18px; background:var(--alk-ivory); color:var(--alk-ink); }\n  .alk-tbl .col-ak { background:rgba(217,243,250,0.48); color:var(--alk-ocean); font-weight:600; }\n  .alk-tbl thead .col-ak { background:var(--alk-ocean); color:#fff; }\n  .alk-postcode-box { background:rgba(255,255,255,0.93); backdrop-filter:blur(16px); border-radius:22px; padding:30px; box-shadow:0 24px 64px rgba(4,42,64,0.22); }\n  .alk-postcode-form { display:flex; gap:8px; padding:5px; background:#fff; border:1.5px solid rgba(7,40,59,0.18); border-radius:999px; margin-top:14px; }\n  .alk-postcode-form input { flex:1; border:none; outline:none; padding:9px 14px; font-size:14px; font-weight:600; text-transform:uppercase; }\n  .alk-postcode-form button { padding:9px 20px; border-radius:999px; border:none; background:var(--alk-ocean); color:#fff; font-weight:600; cursor:pointer; }\n  .alk-postcode-res { margin-top:12px; padding:12px 14px; border-radius:12px; background:var(--alk-mist); font-size:13.5px; color:var(--alk-body); line-height:1.55; }\n  .alk-footer { background:var(--alk-ocean); color:#e9f6fb; padding:42px 24px; font-family:var(--alk-sans); }\n  .alk-footer a { color:#e9f6fb; text-decoration:none; margin-right:18px; font-size:14px; }\n  @media (max-width:768px) { .alk-nav-links { display:none; } }\n</style>\n<div class=\"alk-ann\"><a href=\"/subscriptions/\"><strong>Subscribe &amp; Save</strong> &middot; FREE UK Delivery on all subscriptions &middot; Manchester Tue &amp; Fri Local Van Runs &rarr;</a></div>\n<nav class=\"alk-nav\">\n  <a href=\"/\" class=\"alk-nav-brand\"><img src=\"https://hamzaawan01-coder.github.io/alkalyfe-redesign/assets/real-droplet.webp\" alt=\"AlkaLyfe\" /><span><strong>AlkaLyfe</strong><small>the way of life</small></span></a>\n  <div class=\"alk-nav-links\"><a href=\"/\" class=\"\">Home</a><a href=\"/shop/\" class=\"\">Shop</a><a href=\"/subscriptions/\" class=\"is-cur\">Subscriptions</a><a href=\"/about-us/\" class=\"\">About Us</a><a href=\"/faqs/\" class=\"\">FAQs</a><a href=\"/contact-us/\" class=\"\">Contact</a></div>\n  <a href=\"/cart/\" class=\"alk-nav-cta\">View Basket</a>\n</nav>"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8f91e71",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "boxed",
+        "gap": "default",
+        "css_classes": "alk-sec",
+        "background_background": "classic",
+        "background_image": {
+          "url": "https://hamzaawan01-coder.github.io/alkalyfe-redesign/assets/nat-ionised.webp",
+          "id": ""
+        },
+        "background_position": "center center",
+        "background_size": "cover",
+        "background_overlay_background": "gradient",
+        "background_overlay_color": "rgba(6, 66, 98, 0.78)",
+        "background_overlay_color_b": "rgba(12, 141, 181, 0.72)",
+        "background_overlay_opacity": {
+          "unit": "px",
+          "size": 1
+        },
+        "padding": {
+          "unit": "px",
+          "top": "84",
+          "right": "24",
+          "bottom": "84",
+          "left": "24"
+        }
+      },
+      "elements": [
+        {
+          "id": "6145c94",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100
+          },
+          "elements": [
+            {
+              "id": "81487b6",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Now Offering Subscriptions",
+                "header_size": "p",
+                "css_classes": "alk-eyebrow alk-eyebrow-light"
+              },
+              "elements": []
+            },
+            {
+              "id": "d08af5b",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Stay Refreshed With Each Sip, <em>Every Day.</em>",
+                "header_size": "h1",
+                "title_color": "#FFFFFF",
+                "typography_typography": "custom",
+                "typography_font_family": "Fraunces",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 56
+                },
+                "css_classes": "alk-serif"
+              },
+              "elements": []
+            },
+            {
+              "id": "14ef790",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p style='color:rgba(235,248,253,0.92);font-size:17px;max-width:640px;'>Save £2 on every recurring case, enjoy FREE UK delivery on all subscriptions, and pause, skip, or edit anytime.</p>"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "0bb1ac5",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "boxed",
+        "gap": "default",
+        "css_classes": "alk-sec",
+        "background_background": "classic",
+        "background_color": "#f8fbfd",
+        "padding": {
+          "unit": "px",
+          "top": "64",
+          "right": "24",
+          "bottom": "48",
+          "left": "24"
+        }
+      },
+      "elements": [
+        {
+          "id": "fba7b77",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 33,
+            "css_classes": "alk-card",
+            "padding": {
+              "unit": "px",
+              "top": "24",
+              "right": "24",
+              "bottom": "24",
+              "left": "24"
+            }
+          },
+          "elements": [
+            {
+              "id": "25e5e69",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "01 · Choose Format",
+                "header_size": "h3",
+                "css_classes": "alk-serif"
+              },
+              "elements": []
+            },
+            {
+              "id": "cc1aaa9",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p>Pick 24 &times; 500ml (&pound;21.99 &middot; &pound;0.92/bottle) or 24 &times; 250ml (&pound;20.99 &middot; &pound;0.87/bottle).</p>"
+              },
+              "elements": []
+            }
+          ]
+        },
+        {
+          "id": "2c28565",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 33,
+            "css_classes": "alk-card",
+            "padding": {
+              "unit": "px",
+              "top": "24",
+              "right": "24",
+              "bottom": "24",
+              "left": "24"
+            }
+          },
+          "elements": [
+            {
+              "id": "686f8ae",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "02 · Pick Cadence",
+                "header_size": "h3",
+                "css_classes": "alk-serif"
+              },
+              "elements": []
+            },
+            {
+              "id": "a833aff",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p>Deliveries every week, every 2 weeks, every 3 weeks, or every month — bottled fresh to order.</p>"
+              },
+              "elements": []
+            }
+          ]
+        },
+        {
+          "id": "988c9ee",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 33,
+            "css_classes": "alk-card",
+            "padding": {
+              "unit": "px",
+              "top": "24",
+              "right": "24",
+              "bottom": "24",
+              "left": "24"
+            }
+          },
+          "elements": [
+            {
+              "id": "153ca5c",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "03 · Stay in Control",
+                "header_size": "h3",
+                "css_classes": "alk-serif"
+              },
+              "elements": []
+            },
+            {
+              "id": "3d76e84",
+              "elType": "widget",
+              "widgetType": "text-editor",
+              "settings": {
+                "editor": "<p>FREE UK delivery on all subscriptions. Pause, skip, or edit before billing (14-day cancel notice).</p>"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "da07f9e",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "boxed",
+        "gap": "default",
+        "css_classes": "alk-sec",
+        "background_background": "classic",
+        "background_color": "#f6f2ea",
+        "padding": {
+          "unit": "px",
+          "top": "56",
+          "right": "24",
+          "bottom": "72",
+          "left": "24"
+        }
+      },
+      "elements": [
+        {
+          "id": "831cf49",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100
+          },
+          "elements": [
+            {
+              "id": "37b493d",
+              "elType": "widget",
+              "widgetType": "heading",
+              "settings": {
+                "title": "Subscribe vs. One-Time Purchase",
+                "header_size": "h2",
+                "align": "center",
+                "title_color": "#07283b",
+                "typography_typography": "custom",
+                "typography_font_family": "Fraunces",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 40
+                },
+                "css_classes": "alk-serif"
+              },
+              "elements": []
+            },
+            {
+              "id": "6ff38a7",
+              "elType": "widget",
+              "widgetType": "html",
+              "settings": {
+                "html": "<div class=\"alk-tbl-wrap\"><table class=\"alk-tbl\">\n<thead><tr><th>Benefit</th><th class=\"col-ak\">AlkaLyfe Subscription</th><th>One-Time Case</th></tr></thead>\n<tbody>\n<tr><td><strong>24 &times; 500ml Case</strong></td><td class=\"col-ak\">&pound;21.99 (&pound;0.92/bottle)</td><td>&pound;23.99 (&pound;1.00/bottle)</td></tr>\n<tr><td><strong>24 &times; 250ml Case</strong></td><td class=\"col-ak\">&pound;20.99 (&pound;0.87/bottle)</td><td>&pound;22.99 (&pound;0.96/bottle)</td></tr>\n<tr><td><strong>UK Tracked Delivery</strong></td><td class=\"col-ak\">FREE on all subscriptions</td><td>&pound;2.50 FedEx (Free local over &pound;25)</td></tr>\n<tr><td><strong>Delivery Frequency</strong></td><td class=\"col-ak\">Weekly, 2-weekly, 3-weekly, or Monthly</td><td>Manual reorder</td></tr>\n<tr><td><strong>Control &amp; Cancellation</strong></td><td class=\"col-ak\">Pause/skip/edit anytime &middot; 14-day cancel notice</td><td>No commitment</td></tr>\n</tbody></table></div>"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "341032d",
+      "elType": "section",
+      "isInner": false,
+      "settings": {
+        "layout": "full_width",
+        "gap": "no",
+        "padding": {
+          "unit": "px",
+          "top": "0",
+          "right": "0",
+          "bottom": "0",
+          "left": "0"
+        },
+        "css_classes": "alk-sec"
+      },
+      "elements": [
+        {
+          "id": "d0a97ee",
+          "elType": "column",
+          "isInner": false,
+          "settings": {
+            "_column_size": 100,
+            "padding": {
+              "unit": "px",
+              "top": "0",
+              "right": "0",
+              "bottom": "0",
+              "left": "0"
+            }
+          },
+          "elements": [
+            {
+              "id": "a1f70e6",
+              "elType": "widget",
+              "widgetType": "html",
+              "settings": {
+                "html": "<footer class=\"alk-footer\">\n  <div style=\"max-width:1160px;margin:0 auto;\">\n    <div style=\"display:flex;align-items:center;gap:10px;margin-bottom:10px;\">\n      <img src=\"https://hamzaawan01-coder.github.io/alkalyfe-redesign/assets/real-droplet.webp\" alt=\"AlkaLyfe\" style=\"width:28px;background:#fff;padding:4px 6px;border-radius:8px;\" />\n      <strong style=\"font-family:'Fraunces',Georgia,serif;font-size:22px;\">AlkaLyfe</strong>\n    </div>\n    <p style=\"opacity:0.85;margin:0 0 18px;max-width:58ch;font-size:14px;\">Keep Hydrated. Stay Alkaline. Drink AlkaLyfe — The Way of Life.</p>\n    <div style=\"margin-bottom:18px;\">\n      <a href=\"/shop/\">Shop</a><a href=\"/subscriptions/\">Subscriptions</a><a href=\"/about-us/\">About Us</a><a href=\"/faqs/\">FAQs</a><a href=\"/contact-us/\">Contact &amp; Delivery</a><a href=\"https://www.instagram.com/alkalyfeuk/\" target=\"_blank\" rel=\"noopener\">Instagram (@alkalyfeuk)</a>\n    </div>\n    <div style=\"border-top:1px solid rgba(255,255,255,0.16);padding-top:14px;font-size:12px;opacity:0.75;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;\">\n      <span>&copy; 2026 AlkaLyfe UK. All rights reserved.</span>\n      <span>Fern Hill Business Centre, Todd St, Fernhill, Bury BL9 5BJ, UK</span>\n    </div>\n  </div>\n</footer><script>\n(function(){\n  document.querySelectorAll('.alk-sku-box').forEach((box)=>{\n    const id=box.dataset.id, ot=parseFloat(box.dataset.ot), sub=parseFloat(box.dataset.sub);\n    let mode='sub', qty=1;\n    const btnBuy=box.querySelector('.alk-buy-btn');\n    function sync(){\n      const unit = mode==='sub' ? sub : ot;\n      const tot = (unit*qty).toFixed(2), per=(unit/24).toFixed(2);\n      btnBuy.textContent = (mode==='sub' ? 'Subscribe ' : 'Add ') + qty + ' × Case (£' + tot + ' · £' + per + '/bottle) →';\n      btnBuy.href = '/?add-to-cart=' + id + '&quantity=' + qty + (mode==='sub' ? '&alkalyfe_sub=1' : '');\n    }\n    box.querySelectorAll('.alk-sub-btn').forEach((b)=>b.addEventListener('click',()=>{\n      box.querySelectorAll('.alk-sub-btn').forEach(x=>x.classList.remove('is-active'));\n      b.classList.add('is-active'); mode=b.dataset.mode; sync();\n    }));\n    box.querySelectorAll('.alk-pack-btn').forEach((b)=>b.addEventListener('click',()=>{\n      box.querySelectorAll('.alk-pack-btn').forEach(x=>x.classList.remove('is-active'));\n      b.classList.add('is-active'); qty=parseInt(b.dataset.qty,10)||1; sync();\n    }));\n    sync();\n  });\n  const f=document.getElementById('alk-el-pc-form'), inp=document.getElementById('alk-el-pc-in'), res=document.getElementById('alk-el-pc-res');\n  if(f&&inp&&res){\n    const local=[/^M\\d/,/^BL[0-9]/,/^OL[1-9]/,/^SK[1-9]/,/^WA(1[3-5]|3)/,/^WN[2-7]/];\n    f.addEventListener('submit',(e)=>{\n      e.preventDefault(); const v=inp.value.trim().toUpperCase();\n      if(!/^[A-Z]{1,2}\\d[A-Z\\d]?\\s*\\d?[A-Z]{0,2}$/.test(v)){ res.innerHTML='<strong>Enter a valid UK postcode</strong> (e.g. M1 1AE, BL9 5BJ, SW1A 1AA).'; return; }\n      res.innerHTML = local.some(r=>r.test(v))\n        ? '<strong>Greater Manchester Local Zone ('+v+'):</strong> Tue &amp; Fri Van Delivery (4 PM day-before cut-off, <strong>FREE over &pound;25</strong> &amp; all subscriptions) + 48hr FedEx (&pound;2.50).'\n        : '<strong>UK-Wide Tracked Delivery ('+v+'):</strong> FedEx Tracked (&pound;2.50, up to 2 working days). <strong>FREE on all subscriptions.</strong>';\n    });\n  }\n})();\n</script>"
+              },
+              "elements": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "page_settings": {
+    "template": "elementor_canvas",
+    "hide_title": "yes"
+  },
+  "version": "0.4",
+  "title": "AlkaLyfe — 03 Subscriptions",
+  "type": "page"
+}

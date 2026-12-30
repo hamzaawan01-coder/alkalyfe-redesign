@@ -9,11 +9,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$home_prefix   = is_front_page() ? '' : trailingslashit( home_url() );
 $instagram_url = alkalyfe_opt( 'alkalyfe_instagram_url', 'https://www.instagram.com/alkalyfeuk/' );
-$hq_address    = alkalyfe_opt( 'alkalyfe_hq_address', 'Fern Hill Business Centre, Todd St, Bury BL9 5BJ' );
+$hq_address    = alkalyfe_opt( 'alkalyfe_hq_address', 'Fern Hill Business Centre, Todd St, Fernhill, Bury BL9 5BJ, UK' );
 $wc_active     = class_exists( 'WooCommerce' );
 $checkout_url  = ( $wc_active && function_exists( 'wc_get_checkout_url' ) ) ? wc_get_checkout_url() : home_url( '/checkout/' );
+$shop_url      = ( $wc_active && function_exists( 'wc_get_page_permalink' ) ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
 ?>
 
   <footer class="site-footer">
@@ -23,7 +23,7 @@ $checkout_url  = ( $wc_active && function_exists( 'wc_get_checkout_url' ) ) ? wc
           <img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/real-droplet.webp' ) ); ?>" alt="AlkaLyfe" class="footer-logo-img" width="34" height="47" />
           <span class="footer-brand-name"><?php bloginfo( 'name' ); ?></span>
         </div>
-        <p>Keep Hydrated. Stay Alkaline. Drink AlkaLyfe — The Way of Life.</p>
+        <p>Experience clean, refreshing hydration with AlkaLyfe — our premium alkaline water designed to support your body&rsquo;s natural balance and fuel your everyday performance.</p>
       </div>
 
       <div class="footer-links">
@@ -39,19 +39,19 @@ $checkout_url  = ( $wc_active && function_exists( 'wc_get_checkout_url' ) ) ? wc
           );
         } else {
           ?>
-          <a href="<?php echo esc_url( $home_prefix . '#editions' ); ?>">Shop Water</a>
-          <a href="<?php echo esc_url( $home_prefix . '#story' ); ?>">Our Story</a>
-          <a href="<?php echo esc_url( $home_prefix . '#standards' ); ?>">Pure Standards</a>
-          <a href="<?php echo esc_url( $home_prefix . '#faqs' ); ?>">FAQs</a>
-          <a href="<?php echo esc_url( $home_prefix . '#delivery' ); ?>">Delivery Policy</a>
-          <a href="<?php echo esc_url( $instagram_url ); ?>" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="<?php echo esc_url( $shop_url ); ?>">Shop</a>
+          <a href="<?php echo esc_url( home_url( '/subscriptions/' ) ); ?>">Subscriptions</a>
+          <a href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>">About Us</a>
+          <a href="<?php echo esc_url( home_url( '/faqs/' ) ); ?>">FAQs</a>
+          <a href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>">Contact &amp; Delivery</a>
+          <a href="<?php echo esc_url( $instagram_url ); ?>" target="_blank" rel="noopener noreferrer">Instagram (@alkalyfeuk)</a>
           <?php
         }
         ?>
       </div>
 
       <div class="footer-meta">
-        <span>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?> UK</span>
+        <span>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?> UK. All rights reserved.</span>
         <span><?php echo esc_html( $hq_address ); ?></span>
       </div>
     </div>
@@ -81,18 +81,9 @@ $checkout_url  = ( $wc_active && function_exists( 'wc_get_checkout_url' ) ) ? wc
 
     <div class="bag-footer" id="bag-footer">
       <div class="bag-totals">
-        <div class="bag-row">
-          <span>Subtotal</span>
-          <strong id="bag-subtotal">&pound;0.00</strong>
-        </div>
-        <div class="bag-row">
-          <span>UK Delivery</span>
-          <strong id="bag-delivery">&pound;2.50</strong>
-        </div>
-        <div class="bag-row bag-row-total">
-          <span>Estimated Total</span>
-          <strong id="bag-total">&pound;0.00</strong>
-        </div>
+        <div class="bag-row"><span>Subtotal</span><strong id="bag-subtotal">&pound;0.00</strong></div>
+        <div class="bag-row"><span>UK Delivery</span><strong id="bag-delivery">&pound;2.50</strong></div>
+        <div class="bag-row bag-row-total"><span>Estimated Total</span><strong id="bag-total">&pound;0.00</strong></div>
       </div>
 
       <?php if ( $wc_active ) : ?>
@@ -106,13 +97,7 @@ $checkout_url  = ( $wc_active && function_exists( 'wc_get_checkout_url' ) ) ? wc
       <?php endif; ?>
 
       <div class="payment-methods" aria-label="Accepted payment methods">
-        <span>Apple Pay</span>
-        <span>Google Pay</span>
-        <span>Shop Pay</span>
-        <span>Visa</span>
-        <span>Mastercard</span>
-        <span>Amex</span>
-        <span>PayPal</span>
+        <span>Apple Pay</span><span>Google Pay</span><span>Shop Pay</span><span>Visa</span><span>Mastercard</span><span>Amex</span><span>Maestro</span><span>PayPal</span>
       </div>
     </div>
   </aside>
