@@ -20,7 +20,7 @@ $checkout_url  = ( $wc_active && function_exists( 'wc_get_checkout_url' ) ) ? wc
     <div class="container footer-inner">
       <div class="footer-brand">
         <div class="footer-logo-row">
-          <img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/real-logo.webp' ) ); ?>" alt="AlkaLyfe" class="footer-logo-img" width="54" height="49" />
+          <img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/real-droplet.webp' ) ); ?>" alt="AlkaLyfe" class="footer-logo-img" width="34" height="47" />
           <span class="footer-brand-name"><?php bloginfo( 'name' ); ?></span>
         </div>
         <p>Keep Hydrated. Stay Alkaline. Drink AlkaLyfe — The Way of Life.</p>

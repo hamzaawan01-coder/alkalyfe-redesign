@@ -13,7 +13,7 @@ $is_landing  = is_front_page();
 $nav_class   = $is_landing ? 'site-nav' : 'site-nav is-scrolled is-inner-page';
 $bag_count   = ( class_exists( 'WooCommerce' ) && WC()->cart ) ? WC()->cart->get_cart_contents_count() : 0;
 $home_prefix = $is_landing ? '' : trailingslashit( home_url() );
-$logo_url    = get_theme_file_uri( 'assets/images/real-logo.webp' );
+$logo_url    = get_theme_file_uri( 'assets/images/real-droplet.webp' );
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
