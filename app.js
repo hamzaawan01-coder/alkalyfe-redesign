@@ -1,11 +1,12 @@
 /* ==========================================================================
-   AlkaLyfe — Sunlit Water Drop Physics, Living Scroll Streams & Shopping Bag
+   AlkaLyfe — Multi-Page Living Water Engine, Subscribe-First Cart & Postcode Checker
    ========================================================================== */
 
 const CATALOG = {
   '500ml': {
     id: '500ml',
     name: 'AlkaLyfe 24 × 500ml Case',
+    bottles: 24,
     subtitle: '12 Litres · pH 9.0+ Hydrogen-Rich',
     image: './assets/real-500ml-tight.webp',
     onetimePrice: 23.99,
@@ -14,6 +15,7 @@ const CATALOG = {
   '250ml': {
     id: '250ml',
     name: 'AlkaLyfe 24 × 250ml Case',
+    bottles: 24,
     subtitle: '6 Litres · pH 9.0+ Hydrogen-Rich',
     image: './assets/real-250ml-tight.webp',
     onetimePrice: 22.99,
@@ -21,10 +23,31 @@ const CATALOG = {
   },
 };
 
+const STORAGE_KEY = 'alkalyfe_bag_v2';
+
+function loadSavedBag() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_e) {
+    return [];
+  }
+}
+
+function saveBag(bag) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(bag));
+  } catch (_e) {
+    // ignore private browsing quota errors
+  }
+}
+
 const state = {
-  skuMode: { '500ml': 'onetime', '250ml': 'onetime' },
+  skuMode: { '500ml': 'subscribe', '250ml': 'subscribe' },
   skuFreq: { '500ml': 'Every 2 weeks', '250ml': 'Every 2 weeks' },
-  bag: [],
+  skuCases: { '500ml': 1, '250ml': 1 },
+  bag: loadSavedBag(),
 };
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -54,7 +77,6 @@ function initHeroDropEngine() {
   resize();
   window.addEventListener('resize', resize);
 
-  // Sparkling sunlit sea-water bubbles rising naturally
   const bubbles = Array.from({ length: 44 }, () => ({
     x: Math.random(),
     y: Math.random(),
@@ -89,30 +111,19 @@ function initHeroDropEngine() {
     ctx.save();
     ctx.translate(cx, cy);
     ctx.scale(1, stretch);
-
-    const grad = ctx.createRadialGradient(
-      -radius * 0.3,
-      -radius * 0.25,
-      radius * 0.1,
-      0,
-      0,
-      radius * 1.45
-    );
+    const grad = ctx.createRadialGradient(-radius * 0.3, -radius * 0.25, radius * 0.1, 0, 0, radius * 1.45);
     grad.addColorStop(0, `rgba(255, 255, 255, ${0.98 * alpha})`);
     grad.addColorStop(0.55, `rgba(166, 236, 251, ${0.88 * alpha})`);
     grad.addColorStop(1, `rgba(12, 141, 181, ${0.32 * alpha})`);
-
     ctx.beginPath();
     ctx.moveTo(0, -radius * 1.75);
     ctx.bezierCurveTo(radius * 0.88, -radius * 0.45, radius * 1.05, radius * 0.35, 0, radius);
     ctx.bezierCurveTo(-radius * 1.05, radius * 0.35, -radius * 0.88, -radius * 0.45, 0, -radius * 1.75);
     ctx.closePath();
-
     ctx.shadowColor = 'rgba(255, 255, 255, 0.85)';
     ctx.shadowBlur = 18;
     ctx.fillStyle = grad;
     ctx.fill();
-
     ctx.shadowBlur = 0;
     ctx.beginPath();
     ctx.ellipse(-radius * 0.26, radius * 0.08, radius * 0.22, radius * 0.36, -0.35, 0, Math.PI * 2);
@@ -127,16 +138,13 @@ function initHeroDropEngine() {
     const cx = width * 0.5;
     const targetY = height * 0.5;
 
-    // Falling crystal drop (0s -> 0.88s)
     if (!prefersReducedMotion && elapsed < 0.94) {
       const t = Math.min(elapsed / 0.88, 1);
       const easeIn = t * t * (2.35 - 1.35 * t);
-      const startY = -36;
-      const y = startY + (targetY - startY) * easeIn;
+      const y = -36 + (targetY + 36) * easeIn;
       const stretch = 1 + Math.sin(t * Math.PI) * 0.48;
       const radius = 14 - t * 2;
       const alpha = t > 0.86 ? 1 - (t - 0.86) / 0.14 : 1;
-
       const trailGrad = ctx.createLinearGradient(cx, Math.max(0, y - 120), cx, y);
       trailGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
       trailGrad.addColorStop(1, `rgba(255, 255, 255, ${0.58 * alpha})`);
@@ -146,11 +154,9 @@ function initHeroDropEngine() {
       ctx.moveTo(cx, Math.max(0, y - 115));
       ctx.lineTo(cx, y - radius);
       ctx.stroke();
-
       drawSunlitTeardrop(cx, y, radius, stretch, alpha);
     }
 
-    // Impact -> Sunlit sea ripples + water splash spray + bottle reveal
     if (!prefersReducedMotion && !impactTriggered && elapsed >= 0.84) {
       impactTriggered = true;
       hero.classList.add('is-revealed');
@@ -173,61 +179,40 @@ function initHeroDropEngine() {
       }
     }
 
-    // Render sunlit water ripples
     for (let i = ripples.length - 1; i >= 0; i--) {
       const rp = ripples[i];
       const age = now - rp.start;
       if (age < 0) continue;
       const p = age / rp.duration;
-      if (p >= 1) {
-        ripples.splice(i, 1);
-        continue;
-      }
+      if (p >= 1) { ripples.splice(i, 1); continue; }
       const easeOut = 1 - Math.pow(1 - p, 3);
       const rx = 20 + rp.maxR * easeOut;
-      const ry = rx * 0.32;
-      const alpha = (1 - p) * 0.72;
-
       ctx.save();
       ctx.beginPath();
-      ctx.ellipse(cx, targetY + height * 0.16, rx, ry, 0, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
+      ctx.ellipse(cx, targetY + height * 0.16, rx, rx * 0.32, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(255, 255, 255, ${(1 - p) * 0.72})`;
       ctx.lineWidth = rp.width * (1 - p * 0.45);
       ctx.stroke();
       ctx.restore();
     }
 
-    // Render water splash droplets
     for (let i = droplets.length - 1; i >= 0; i--) {
       const d = droplets[i];
-      d.x += d.vx;
-      d.y += d.vy;
-      d.vy += 0.14;
-      d.life -= 0.022;
-      if (d.life <= 0) {
-        droplets.splice(i, 1);
-        continue;
-      }
+      d.x += d.vx; d.y += d.vy; d.vy += 0.14; d.life -= 0.022;
+      if (d.life <= 0) { droplets.splice(i, 1); continue; }
       ctx.beginPath();
       ctx.arc(d.x, d.y, d.r * d.life, 0, Math.PI * 2);
       ctx.fillStyle = `rgba(255, 255, 255, ${0.85 * d.life})`;
       ctx.fill();
     }
 
-    // Render buoyant sunlit ocean bubbles
     if (hero.classList.contains('is-revealed')) {
       for (const b of bubbles) {
         b.y -= b.speed;
         b.x += b.drift + Math.sin(now * 0.0009 + b.phase) * 0.0001;
-        if (b.y < -0.04) {
-          b.y = 1.04;
-          b.x = Math.random();
-        }
-        const bx = b.x * width;
-        const by = b.y * height;
-
+        if (b.y < -0.04) { b.y = 1.04; b.x = Math.random(); }
         ctx.beginPath();
-        ctx.arc(bx, by, b.r, 0, Math.PI * 2);
+        ctx.arc(b.x * width, b.y * height, b.r, 0, Math.PI * 2);
         ctx.strokeStyle = `rgba(255, 255, 255, ${b.alpha})`;
         ctx.lineWidth = 1;
         ctx.stroke();
@@ -236,12 +221,11 @@ function initHeroDropEngine() {
 
     requestAnimationFrame(frame);
   }
-
   requestAnimationFrame(frame);
 }
 
 /* --------------------------------------------------------------------------
-   2. SCROLL-DRIVEN CHOREOGRAPHY (Hero Parallax, Twin Water Streams, Lit Story)
+   2. SCROLL CHOREOGRAPHY
    -------------------------------------------------------------------------- */
 function initScrollChoreography() {
   const nav = document.getElementById('site-nav');
@@ -267,22 +251,14 @@ function initScrollChoreography() {
     conduitLeft.style.strokeDashoffset = `${pathLenLeft}`;
     conduitRight.style.strokeDasharray = `${pathLenRight}`;
     conduitRight.style.strokeDashoffset = `${pathLenRight}`;
+  } else {
+    card500?.classList.add('is-lit');
+    card250?.classList.add('is-lit');
   }
 
-  // Split manifesto into scroll-lit word spans
   const storySection = document.getElementById('story');
   const manifesto = document.getElementById('story-manifesto');
-  const highlightTokens = new Set([
-    'AlkaLyfe',
-    'Manchester',
-    '2016',
-    'naturally',
-    'pH',
-    '9.0+,',
-    'molecular',
-    'hydrogen',
-    'vitality',
-  ]);
+  const highlightTokens = new Set(['AlkaLyfe', 'Manchester', '2016', 'naturally', 'pH', '9.0+,', 'molecular', 'hydrogen', 'vitality']);
   let storyWords = [];
 
   if (manifesto) {
@@ -291,9 +267,7 @@ function initScrollChoreography() {
     storyWords = rawWords.map((word, idx) => {
       const span = document.createElement('span');
       span.className = 'story-word';
-      if (highlightTokens.has(word)) {
-        span.classList.add('is-highlight');
-      }
+      if (highlightTokens.has(word)) span.classList.add('is-highlight');
       span.textContent = idx === rawWords.length - 1 ? word : `${word} `;
       manifesto.appendChild(span);
       return span;
@@ -304,11 +278,10 @@ function initScrollChoreography() {
     const scrollY = window.scrollY;
     const vh = window.innerHeight;
 
-    if (nav) {
+    if (nav && !nav.classList.contains('is-inner-page')) {
       nav.classList.toggle('is-scrolled', scrollY > 48);
     }
 
-    // Hero horizontal split typography + gentle bottle float
     if (!prefersReducedMotion && hero && wordLeft && wordRight && bottleWrap) {
       const heroProgress = Math.min(Math.max(scrollY / vh, 0), 1.2);
       const shift = heroProgress * 110;
@@ -319,40 +292,33 @@ function initScrollChoreography() {
       }
     }
 
-    // Twin water streams illuminating the 500ml & 250ml editions
     if (conduitWrap && conduitLeft && conduitRight && dropLeft && dropRight) {
       const rect = conduitWrap.getBoundingClientRect();
       const raw = (vh * 0.9 - rect.top) / (vh * 0.58);
       const progress = Math.min(Math.max(raw, 0), 1);
-
       conduitLeft.style.strokeDashoffset = `${pathLenLeft * (1 - progress)}`;
       conduitRight.style.strokeDashoffset = `${pathLenRight * (1 - progress)}`;
-
       const ptL = conduitLeft.getPointAtLength(pathLenLeft * progress);
       const ptR = conduitRight.getPointAtLength(pathLenRight * progress);
       dropLeft.setAttribute('cx', ptL.x.toFixed(1));
       dropLeft.setAttribute('cy', ptL.y.toFixed(1));
       dropRight.setAttribute('cx', ptR.x.toFixed(1));
       dropRight.setAttribute('cy', ptR.y.toFixed(1));
-
       const dropVisible = progress > 0.02 && progress < 0.99;
       dropLeft.style.opacity = dropVisible ? '1' : '0';
       dropRight.style.opacity = dropVisible ? '1' : '0';
-
-      if (progress > 0.48 || prefersReducedMotion) {
+      if (progress > 0.45 || prefersReducedMotion) {
         card500?.classList.add('is-lit');
         setTimeout(() => card250?.classList.add('is-lit'), 120);
       }
     }
 
-    // Illuminated ocean manifesto
     if (storySection && storyWords.length > 0) {
       const rect = storySection.getBoundingClientRect();
       const scrollable = Math.max(rect.height - vh, 1);
       const progress = Math.min(Math.max(-rect.top / scrollable, 0), 1);
       const adjusted = Math.min(Math.max(progress * 1.18 + 0.1, 0), 1);
       const litCount = Math.floor(adjusted * storyWords.length);
-
       storyWords.forEach((span, idx) => {
         span.classList.toggle('is-lit', prefersReducedMotion || idx <= litCount);
       });
@@ -360,35 +326,24 @@ function initScrollChoreography() {
   }
 
   let ticking = false;
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          updateOnScroll();
-          ticking = false;
-        });
-        ticking = true;
-      }
-    },
-    { passive: true }
-  );
-
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => { updateOnScroll(); ticking = false; });
+      ticking = true;
+    }
+  }, { passive: true });
   updateOnScroll();
 
   const revealEls = document.querySelectorAll('.reveal-up');
   if ('IntersectionObserver' in window && !prefersReducedMotion) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
     revealEls.forEach((el) => observer.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add('is-visible'));
@@ -396,10 +351,10 @@ function initScrollChoreography() {
 }
 
 /* --------------------------------------------------------------------------
-   3. EDITIONS TOGGLES & SHOPPING BAG DRAWER
+   3. SUBSCRIBE-FIRST EDITIONS, MULTI-CASE PACK SELECTOR & SHARED BAG DRAWER
    -------------------------------------------------------------------------- */
 function formatGBP(amount) {
-  return `£${amount.toFixed(2)}`;
+  return `£${Number(amount).toFixed(2)}`;
 }
 
 function initShopAndBag() {
@@ -418,6 +373,7 @@ function initShopAndBag() {
   const checkoutToast = document.getElementById('checkout-toast');
 
   function openBag() {
+    if (!bagDrawer || !bagBackdrop) return;
     bagBackdrop.hidden = false;
     bagDrawer.classList.add('is-open');
     bagDrawer.setAttribute('aria-hidden', 'false');
@@ -425,6 +381,7 @@ function initShopAndBag() {
   }
 
   function closeBag() {
+    if (!bagDrawer || !bagBackdrop) return;
     bagDrawer.classList.remove('is-open');
     bagDrawer.setAttribute('aria-hidden', 'true');
     bagBackdrop.hidden = true;
@@ -435,37 +392,63 @@ function initShopAndBag() {
   closeBagBtn?.addEventListener('click', closeBag);
   bagBackdrop?.addEventListener('click', closeBag);
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && bagDrawer.classList.contains('is-open')) {
-      closeBag();
-    }
+    if (e.key === 'Escape' && bagDrawer?.classList.contains('is-open')) closeBag();
   });
+
+  function updateSkuDisplay(sku) {
+    const product = CATALOG[sku];
+    if (!product) return;
+    const mode = state.skuMode[sku];
+    const cases = state.skuCases[sku] || 1;
+    const unitCasePrice = mode === 'subscribe' ? product.subscribePrice : product.onetimePrice;
+    const totalPrice = unitCasePrice * cases;
+    const perBottle = unitCasePrice / product.bottles;
+
+    document.querySelectorAll(`[data-price-display="${sku}"]`).forEach((el) => {
+      el.textContent = formatGBP(totalPrice);
+    });
+    document.querySelectorAll(`[data-price-caption="${sku}"]`).forEach((el) => {
+      el.textContent = mode === 'subscribe'
+        ? `£${perBottle.toFixed(2)}/bottle · Free UK delivery`
+        : cases >= 2
+          ? `£${perBottle.toFixed(2)}/bottle · Free local delivery`
+          : `£${perBottle.toFixed(2)}/bottle · One-time`;
+    });
+    document.querySelectorAll(`[data-freq-wrap="${sku}"]`).forEach((el) => {
+      el.hidden = mode !== 'subscribe';
+    });
+    document.querySelectorAll(`[data-add-sku="${sku}"] span`).forEach((el) => {
+      const label = sku === '500ml' ? '500ml' : '250ml';
+      const plural = cases === 1 ? 'Case' : 'Cases';
+      el.textContent = mode === 'subscribe'
+        ? `Subscribe ${cases} × ${label} ${plural} (${formatGBP(totalPrice)})`
+        : `Add ${cases} × ${label} ${plural} to Bag (${formatGBP(totalPrice)})`;
+    });
+  }
 
   document.querySelectorAll('.mode-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const sku = btn.dataset.sku;
       const mode = btn.dataset.mode;
       state.skuMode[sku] = mode;
-
       document.querySelectorAll(`.mode-btn[data-sku="${sku}"]`).forEach((b) => {
         const active = b.dataset.mode === mode;
         b.classList.toggle('is-active', active);
         b.setAttribute('aria-selected', String(active));
       });
+      updateSkuDisplay(sku);
+    });
+  });
 
-      const product = CATALOG[sku];
-      const priceEl = document.querySelector(`[data-price-display="${sku}"]`);
-      const captionEl = document.querySelector(`[data-price-caption="${sku}"]`);
-      const freqWrap = document.querySelector(`[data-freq-wrap="${sku}"]`);
-
-      if (mode === 'subscribe') {
-        priceEl.textContent = formatGBP(product.subscribePrice);
-        captionEl.textContent = 'Free UK delivery';
-        freqWrap.hidden = false;
-      } else {
-        priceEl.textContent = formatGBP(product.onetimePrice);
-        captionEl.textContent = 'One-time case';
-        freqWrap.hidden = true;
-      }
+  document.querySelectorAll('.pack-qty-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const sku = btn.dataset.sku;
+      const qty = Number(btn.dataset.cases) || 1;
+      state.skuCases[sku] = qty;
+      document.querySelectorAll(`.pack-qty-btn[data-sku="${sku}"]`).forEach((b) => {
+        b.classList.toggle('is-active', Number(b.dataset.cases) === qty);
+      });
+      updateSkuDisplay(sku);
     });
   });
 
@@ -475,16 +458,14 @@ function initShopAndBag() {
     });
   });
 
-  function addItemToBag(sku, mode, freq) {
+  function addItemToBag(sku, mode, freq, qty = 1) {
     const product = CATALOG[sku];
     if (!product) return;
     const key = mode === 'subscribe' ? `${sku}-sub-${freq}` : `${sku}-onetime`;
     const unitPrice = mode === 'subscribe' ? product.subscribePrice : product.onetimePrice;
-
     const existing = state.bag.find((item) => item.key === key);
-    if (existing) {
-      existing.qty += 1;
-    } else {
+    if (existing) existing.qty += qty;
+    else {
       state.bag.push({
         key,
         sku,
@@ -493,44 +474,43 @@ function initShopAndBag() {
         mode,
         freq: mode === 'subscribe' ? freq : null,
         unitPrice,
-        qty: 1,
+        qty,
       });
     }
-
-    checkoutToast.hidden = true;
+    saveBag(state.bag);
+    if (checkoutToast) checkoutToast.hidden = true;
     renderBag();
   }
 
   document.querySelectorAll('[data-add-sku]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const sku = btn.dataset.addSku;
-      addItemToBag(sku, state.skuMode[sku], state.skuFreq[sku]);
-
+      addItemToBag(sku, state.skuMode[sku], state.skuFreq[sku], state.skuCases[sku] || 1);
       const labelSpan = btn.querySelector('span');
-      const originalText = labelSpan.textContent;
+      const prev = labelSpan.textContent;
       btn.classList.add('is-added');
       labelSpan.textContent = 'Added to Bag';
       setTimeout(() => {
         btn.classList.remove('is-added');
-        labelSpan.textContent = originalText;
-      }, 1100);
-
+        labelSpan.textContent = prev;
+      }, 1000);
       openBag();
     });
   });
 
-  document.getElementById('quick-sub-500')?.addEventListener('click', () => {
-    addItemToBag('500ml', 'subscribe', 'Every 2 weeks');
-    openBag();
-  });
-  document.getElementById('quick-sub-250')?.addEventListener('click', () => {
-    addItemToBag('250ml', 'subscribe', 'Every 2 weeks');
-    openBag();
+  document.querySelectorAll('[data-quick-sub]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const sku = btn.dataset.quickSub;
+      addItemToBag(sku, 'subscribe', 'Every 2 weeks', 1);
+      openBag();
+    });
   });
 
   function renderBag() {
+    if (!bagCountEl) return;
     const totalCount = state.bag.reduce((sum, item) => sum + item.qty, 0);
     bagCountEl.textContent = String(totalCount);
+    if (!bagItemsEl) return;
 
     if (state.bag.length === 0) {
       bagItemsEl.innerHTML = `
@@ -544,14 +524,11 @@ function initShopAndBag() {
       bagTotalEl.textContent = '£0.00';
       bagShippingText.textContent = 'Free UK delivery on orders over £25 or any subscription.';
       bagShippingFill.style.width = '0%';
-      checkoutBtn.disabled = true;
-      checkoutBtn.style.opacity = '0.45';
+      if (checkoutBtn) { checkoutBtn.disabled = true; checkoutBtn.style.opacity = '0.45'; }
       return;
     }
 
-    checkoutBtn.disabled = false;
-    checkoutBtn.style.opacity = '1';
-
+    if (checkoutBtn) { checkoutBtn.disabled = false; checkoutBtn.style.opacity = '1'; }
     const subtotal = state.bag.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
     const hasSub = state.bag.some((item) => item.mode === 'subscribe');
     const freeDelivery = hasSub || subtotal >= 25;
@@ -565,8 +542,7 @@ function initShopAndBag() {
       bagShippingText.textContent = 'Free local Manchester delivery unlocked (order over £25).';
       bagShippingFill.style.width = '100%';
     } else {
-      const remaining = 25 - subtotal;
-      bagShippingText.textContent = `Add ${formatGBP(remaining)} more for Free Local Delivery — or switch to Subscribe.`;
+      bagShippingText.textContent = `Add ${formatGBP(25 - subtotal)} more for Free Local Delivery — or switch to Subscribe.`;
       bagShippingFill.style.width = `${Math.min((subtotal / 25) * 100, 100)}%`;
     }
 
@@ -574,37 +550,30 @@ function initShopAndBag() {
     bagDeliveryEl.textContent = freeDelivery ? 'FREE' : formatGBP(deliveryFee);
     bagTotalEl.textContent = formatGBP(total);
 
-    bagItemsEl.innerHTML = state.bag
-      .map(
-        (item) => `
-        <div class="bag-item">
-          <img src="${item.image}" alt="${item.name}" class="bag-item-img" />
-          <div class="bag-item-info">
-            <h4>${item.name}</h4>
-            <div class="bag-item-meta">
-              ${item.mode === 'subscribe' ? `Subscription · ${item.freq} · Free Delivery` : 'One-Time Purchase'}
+    bagItemsEl.innerHTML = state.bag.map((item) => `
+      <div class="bag-item">
+        <img src="${item.image}" alt="${item.name}" class="bag-item-img" />
+        <div class="bag-item-info">
+          <h4>${item.name}</h4>
+          <div class="bag-item-meta">
+            ${item.mode === 'subscribe' ? `Subscription · ${item.freq} · Free Delivery` : 'One-Time Purchase'}
+          </div>
+          <div class="bag-item-controls">
+            <div class="qty-stepper">
+              <button type="button" data-qty-dec="${item.key}" aria-label="Decrease quantity">−</button>
+              <span>${item.qty}</span>
+              <button type="button" data-qty-inc="${item.key}" aria-label="Increase quantity">+</button>
             </div>
-            <div class="bag-item-controls">
-              <div class="qty-stepper">
-                <button type="button" data-qty-dec="${item.key}" aria-label="Decrease quantity">−</button>
-                <span>${item.qty}</span>
-                <button type="button" data-qty-inc="${item.key}" aria-label="Increase quantity">+</button>
-              </div>
-              <span class="bag-item-price">${formatGBP(item.unitPrice * item.qty)}</span>
-            </div>
+            <span class="bag-item-price">${formatGBP(item.unitPrice * item.qty)}</span>
           </div>
         </div>
-      `
-      )
-      .join('');
+      </div>
+    `).join('');
 
     bagItemsEl.querySelectorAll('[data-qty-inc]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const target = state.bag.find((i) => i.key === btn.dataset.qtyInc);
-        if (target) {
-          target.qty += 1;
-          renderBag();
-        }
+        if (target) { target.qty += 1; saveBag(state.bag); renderBag(); }
       });
     });
 
@@ -614,6 +583,7 @@ function initShopAndBag() {
         if (idx !== -1) {
           state.bag[idx].qty -= 1;
           if (state.bag[idx].qty <= 0) state.bag.splice(idx, 1);
+          saveBag(state.bag);
           renderBag();
         }
       });
@@ -622,31 +592,31 @@ function initShopAndBag() {
 
   checkoutBtn?.addEventListener('click', () => {
     if (state.bag.length === 0) return;
-    checkoutToast.hidden = false;
+    if (checkoutToast) checkoutToast.hidden = false;
   });
 
+  updateSkuDisplay('500ml');
+  updateSkuDisplay('250ml');
   renderBag();
 }
 
 /* --------------------------------------------------------------------------
-   4. FAQ ACCORDION & MOBILE NAV
+   4. FAQ ACCORDION, MOBILE NAV & CONTACT FORM
    -------------------------------------------------------------------------- */
-function initFaqAndMobileNav() {
-  const items = document.querySelectorAll('.faq-item');
-  items.forEach((item) => {
+function initInteractiveHelpers() {
+  document.querySelectorAll('.faq-item').forEach((item) => {
     const btn = item.querySelector('.faq-trigger');
     const panel = item.querySelector('.faq-panel');
     if (!btn || !panel) return;
-
     btn.addEventListener('click', () => {
       const isOpen = item.classList.contains('is-open');
-      items.forEach((other) => {
+      const group = item.closest('.faq-list');
+      group?.querySelectorAll('.faq-item').forEach((other) => {
         other.classList.remove('is-open');
         other.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
-        const otherPanel = other.querySelector('.faq-panel');
-        if (otherPanel) otherPanel.style.maxHeight = '0px';
+        const op = other.querySelector('.faq-panel');
+        if (op) op.style.maxHeight = '0px';
       });
-
       if (!isOpen) {
         item.classList.add('is-open');
         btn.setAttribute('aria-expanded', 'true');
@@ -667,6 +637,17 @@ function initFaqAndMobileNav() {
       menuBtn?.setAttribute('aria-expanded', 'false');
     });
   });
+
+  const contactForm = document.getElementById('contact-enquiry-form');
+  const contactStatus = document.getElementById('contact-form-status');
+  contactForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (contactStatus) {
+      contactStatus.hidden = false;
+      contactStatus.textContent = 'Thank you — your enquiry is ready. Connect this form to your WordPress/WPForms endpoint or email info@alkalyfe.co.uk directly (Mon–Fri, 9:00–17:30).';
+    }
+    contactForm.reset();
+  });
 }
 
 /* --------------------------------------------------------------------------
@@ -684,7 +665,6 @@ function initPostcodeChecker() {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const raw = input.value.trim().toUpperCase();
-
     if (!raw || !ukPostcodePattern.test(raw)) {
       result.innerHTML = `
         <span class="postcode-badge">Enter a valid UK postcode</span>
@@ -692,9 +672,7 @@ function initPostcodeChecker() {
       `;
       return;
     }
-
     const isLocalManchester = localPrefixes.some((rx) => rx.test(raw));
-
     if (isLocalManchester) {
       result.innerHTML = `
         <span class="postcode-badge">Greater Manchester Local Zone · ${raw}</span>
@@ -718,6 +696,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeroDropEngine();
   initScrollChoreography();
   initShopAndBag();
-  initFaqAndMobileNav();
+  initInteractiveHelpers();
   initPostcodeChecker();
 });
