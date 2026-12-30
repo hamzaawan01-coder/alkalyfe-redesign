@@ -2236,23 +2236,41 @@ select {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-inline: 1rem;
+  padding-inline: 0.85rem;
   font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   text-align: center;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .announcement-bar a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
+  display: block;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: #ffffff;
 }
 
 .announcement-bar strong {
   color: var(--sun-gold);
+}
+
+.delivery-layout > *,
+.delivery-glass-card,
+.delivery-bottles-stage {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.delivery-bottles-stage {
+  overflow: hidden;
+}
+
+.coastal-sun-glow {
+  width: min(420px, 92vw);
+  height: min(420px, 92vw);
 }
 
 .site-nav {
@@ -2558,8 +2576,11 @@ select {
 
 @media (max-width: 640px) {
   .announcement-bar {
-    font-size: 0.7rem;
+    font-size: 0.73rem;
     height: 34px;
+  }
+  .ann-desktop-extra {
+    display: none;
   }
   .site-nav {
     top: 34px;

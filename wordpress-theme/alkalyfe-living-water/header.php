@@ -26,7 +26,7 @@ $shop_url   = ( class_exists( 'WooCommerce' ) && function_exists( 'wc_get_page_p
 <?php wp_body_open(); ?>
 
   <div class="announcement-bar">
-    <a href="<?php echo esc_url( home_url( '/subscriptions/' ) ); ?>"><strong>Subscribe &amp; Save</strong> &middot; FREE UK Delivery on all subscriptions &middot; Manchester Tue &amp; Fri Local Van Runs &rarr;</a>
+    <a href="<?php echo esc_url( home_url( '/subscriptions/' ) ); ?>"><strong>Subscribe &amp; Save</strong> &middot; FREE UK Delivery on all subscriptions<span class="ann-desktop-extra"> &middot; Manchester Tue &amp; Fri Local Van Runs</span> &rarr;</a>
   </div>
 
   <header class="<?php echo esc_attr( $nav_class ); ?>" id="site-nav">
